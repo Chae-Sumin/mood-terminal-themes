@@ -3,6 +3,6 @@
 set -e; cd "$(dirname "$0")/.."
 python3 tools/build-themes-json.py
 (cd site && swift ../tools/apple-terminal.swift)
-python3 make-preview.py
+python3 tools/make-preview.py
 node tools/build-orca-plugin.js
 orca plugin validate orca-plugin/mood-terminal-themes --json | grep -q '"valid": true' && echo "orca plugin valid"

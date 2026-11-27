@@ -10,15 +10,15 @@
 
 | 경로 | 내용 |
 |---|---|
-| `*.yaml` | **테마 원본** (Warp 형식). 모든 결과물은 여기서 만들어진다 |
+| `themes/*.yaml` | **테마 원본** (Warp 형식). 모든 결과물은 여기서 만들어진다 |
 | `tools/themes-meta.py` | 페이지에 올릴 테마 목록·순서·설명. **여기에 없는 테마는 페이지와 Orca 플러그인에 안 들어간다** |
 | `tools/build-all.sh` | 전체 빌드 (아래 결과물을 모두 다시 만듦) |
 | `tools/build-themes-json.py` | yaml → `site/themes.json` |
 | `tools/apple-terminal.swift` | `themes.json`에 macOS 터미널(.terminal) 프로필 추가 (색을 sRGB로 정확히 저장, macOS 필요) |
 | `tools/build-orca-plugin.js` | `site/index.html`의 생성 코드로 Orca 플러그인 폴더 생성 |
 | `tools/build-pages.sh` | `site/` → `_site/` (GitHub Pages용 문서 뼈대 추가). GitHub Actions가 실행한다 |
-| `make-preview.py` → `preview.html` | 로컬 미리보기 (폴더의 모든 yaml 표시, 레포에는 안 올림) |
-| `preview-theme.sh` | 터미널에서 테마 색 출력 (`./preview-theme.sh 파일.yaml`, 트루컬러 터미널 앱에서 실행) |
+| `tools/make-preview.py` → `preview.html` | 로컬 미리보기 (`themes/`의 모든 yaml 표시, 레포에는 안 올림) |
+| `tools/preview-theme.sh` | 터미널에서 테마 색 출력 (`tools/preview-theme.sh themes/파일.yaml`, 트루컬러 터미널 앱에서 실행) |
 | `site/index.html`, `site/themes.json` | 공유 페이지 |
 | `orca-plugin/mood-terminal-themes/` | Orca 플러그인. **Orca가 이 경로에서 설치했으므로 옮기거나 지우지 않는다** |
 | `.github/workflows/pages.yml` | `main`에 push하면 페이지 배포 |
@@ -38,7 +38,7 @@
 
 ## 새 테마 추가·수정 순서
 
-1. yaml 파일을 만들거나 고친다
+1. `themes/`에 yaml 파일을 만들거나 고친다
 2. 새 테마면 `tools/themes-meta.py`의 `META`에 한 줄 추가 (원하는 표시 순서 위치에)
 3. 빌드: `tools/build-all.sh`
    - 마지막에 `orca plugin valid`가 나와야 정상

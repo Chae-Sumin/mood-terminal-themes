@@ -1,5 +1,5 @@
 #!/bin/bash
-# 사용법: bash preview-theme.sh <theme.yaml>
+# 사용법: tools/preview-theme.sh themes/<theme>.yaml
 f="$1"
 hex2rgb(){ h=${1#\#}; printf "%d;%d;%d" 0x${h:0:2} 0x${h:2:2} 0x${h:4:2}; }
 get(){ grep -E "^$1:" "$f" | head -1 | sed -E 's/.*"(#[0-9a-fA-F]{6})".*/\1/'; }

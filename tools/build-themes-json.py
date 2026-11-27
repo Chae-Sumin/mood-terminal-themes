@@ -3,7 +3,7 @@ here=os.path.dirname(os.path.abspath(__file__)); root=os.path.dirname(here)
 sys.path.insert(0,here); from importlib import import_module; META=import_module("themes-meta").META
 out=[]
 for slug,(mood,desc) in META.items():
-    s=open(f"{root}/{slug}.yaml").read()
+    s=open(f"{root}/themes/{slug}.yaml").read()
     g=lambda k:re.search(rf'^{k}:\s*"(#\w+)"',s,re.M).group(1)
     sec=lambda n:dict(re.findall(r'(\w+):\s*"(#\w+)"',re.search(rf'^  {n}:\n((?:    .+\n?)+)',s,re.M).group(1)))
     out.append(dict(slug=slug,name=re.search(r'^name:\s*(.+)',s,re.M).group(1).strip(),mood=mood,desc=desc,
