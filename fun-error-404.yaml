@@ -1,0 +1,25 @@
+name: Fun · Error 404
+accent: "#ff2a4f"
+cursor: "#00f0ff"
+background: "#0b0b0f"
+foreground: "#e6e6ea"
+details: darker
+terminal_colors:
+  bright:
+    black: "#45455a"
+    blue: "#7a99ff"
+    cyan: "#7af8ff"
+    green: "#7affc6"
+    magenta: "#ff7ae6"
+    red: "#ff6680"
+    white: "#ffffff"
+    yellow: "#fff27a"
+  normal:
+    black: "#1c1c24"
+    blue: "#3d6bff"
+    cyan: "#00f0ff"
+    green: "#2affa0"
+    magenta: "#ff2ad4"
+    red: "#ff2a4f"
+    white: "#b8b8c4"
+    yellow: "#ffe600"

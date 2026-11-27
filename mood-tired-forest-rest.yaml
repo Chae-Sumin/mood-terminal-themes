@@ -1,0 +1,25 @@
+name: Mood · Forest Rest
+accent: "#9fcf9a"
+cursor: "#cfe3a8"
+background: "#1c241f"
+foreground: "#cfdccb"
+details: darker
+terminal_colors:
+  bright:
+    black: "#46564b"
+    blue: "#9cbdcc"
+    cyan: "#a2d0c3"
+    green: "#b0dca9"
+    magenta: "#cfb8cb"
+    red: "#e2a796"
+    white: "#e8f0e4"
+    yellow: "#e6d9a3"
+  normal:
+    black: "#2a352e"
+    blue: "#7a9eb0"
+    cyan: "#7fb3a5"
+    green: "#8fbf88"
+    magenta: "#b39aaf"
+    red: "#c98a78"
+    white: "#b9c6b5"
+    yellow: "#cdbf86"

@@ -1,0 +1,25 @@
+name: Fun · Cherry Blossom Night
+accent: "#ffb7d0"
+cursor: "#ffe38a"
+background: "#1c1a33"
+foreground: "#f3e6f0"
+details: darker
+terminal_colors:
+  bright:
+    black: "#4f4a78"
+    blue: "#b0c4ff"
+    cyan: "#b8ecf5"
+    green: "#c0ecc4"
+    magenta: "#ffd6e5"
+    red: "#ff9ab2"
+    white: "#fff8fc"
+    yellow: "#fff0b8"
+  normal:
+    black: "#2a2748"
+    blue: "#8aa8ff"
+    cyan: "#8fd8e8"
+    green: "#9fd6a6"
+    magenta: "#ffb7d0"
+    red: "#ff6f91"
+    white: "#d8cce0"
+    yellow: "#ffe38a"

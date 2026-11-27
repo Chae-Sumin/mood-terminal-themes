@@ -1,0 +1,25 @@
+name: Mood · Morning Tea
+accent: "#b07d4f"
+cursor: "#7a9a5b"
+background: "#f4efe6"
+foreground: "#3d3833"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#7a7268"
+    blue: "#6189ab"
+    cyan: "#62a39d"
+    green: "#7a9a5b"
+    magenta: "#a77598"
+    red: "#c66455"
+    white: "#ffffff"
+    yellow: "#b88a35"
+  normal:
+    black: "#3d3833"
+    blue: "#4a6f8f"
+    cyan: "#4a8580"
+    green: "#5f7f45"
+    magenta: "#8a5a7a"
+    red: "#a84a3c"
+    white: "#cfc5b4"
+    yellow: "#9a7020"

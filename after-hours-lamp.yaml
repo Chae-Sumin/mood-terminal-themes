@@ -1,0 +1,25 @@
+name: After Hours Lamp
+accent: "#f2b866"
+cursor: "#ffd59a"
+background: "#1a1d24"
+foreground: "#e6dccb"
+details: darker
+terminal_colors:
+  bright:
+    black: "#4a5060"
+    blue: "#8fb8e8"
+    cyan: "#8fd6cf"
+    green: "#b5d99c"
+    magenta: "#d4a8e0"
+    red: "#f09a8a"
+    white: "#f7f1e6"
+    yellow: "#ffd59a"
+  normal:
+    black: "#2a2e38"
+    blue: "#6a9bd4"
+    cyan: "#5fb8b0"
+    green: "#8fbf72"
+    magenta: "#b98cc9"
+    red: "#e0705f"
+    white: "#cfc6b6"
+    yellow: "#f2b866"

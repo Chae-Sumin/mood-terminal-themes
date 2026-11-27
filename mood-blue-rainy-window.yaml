@@ -1,0 +1,25 @@
+name: Mood · Rainy Window
+accent: "#9cc4e4"
+cursor: "#c9b8f0"
+background: "#20232e"
+foreground: "#d8dde8"
+details: darker
+terminal_colors:
+  bright:
+    black: "#4b5166"
+    blue: "#9cc4e4"
+    cyan: "#a3d4d4"
+    green: "#bcd6b8"
+    magenta: "#c9b8f0"
+    red: "#e4a8a8"
+    white: "#eef1f7"
+    yellow: "#ecdcae"
+  normal:
+    black: "#2e3242"
+    blue: "#7a9cc6"
+    cyan: "#7fb5b5"
+    green: "#9cb89a"
+    magenta: "#a99cc8"
+    red: "#c98a8a"
+    white: "#bfc6d4"
+    yellow: "#d6c08f"

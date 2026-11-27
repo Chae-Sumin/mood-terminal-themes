@@ -1,0 +1,25 @@
+name: Mood · Neon Festival
+accent: "#ff3cac"
+cursor: "#ffe14d"
+background: "#140a24"
+foreground: "#f3e9ff"
+details: darker
+terminal_colors:
+  bright:
+    black: "#4a3670"
+    blue: "#8ea2ff"
+    cyan: "#7ff4f6"
+    green: "#8affb8"
+    magenta: "#ff85cc"
+    red: "#ff8a95"
+    white: "#ffffff"
+    yellow: "#fff08f"
+  normal:
+    black: "#2a1a45"
+    blue: "#5b7cff"
+    cyan: "#2de2e6"
+    green: "#3dff8a"
+    magenta: "#ff3cac"
+    red: "#ff4d5e"
+    white: "#c9bce0"
+    yellow: "#ffe14d"

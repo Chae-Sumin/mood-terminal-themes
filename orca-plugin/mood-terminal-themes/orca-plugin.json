@@ -1,0 +1,95 @@
+{
+  "manifestVersion": 2,
+  "id": "mood-terminal-themes",
+  "name": "기분 터미널 테마",
+  "version": "1.2.3",
+  "description": "기분에 맞춰 고르는 터미널 색 테마",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "terminalThemes": [
+      {
+        "id": "after-hours-lamp",
+        "title": "After Hours Lamp",
+        "path": "terminal/after-hours-lamp.json"
+      },
+      {
+        "id": "abyssal-bioluminescence",
+        "title": "Abyssal Bioluminescence",
+        "path": "terminal/abyssal-bioluminescence.json"
+      },
+      {
+        "id": "mood-blue-rainy-window",
+        "title": "Mood · Rainy Window",
+        "path": "terminal/mood-blue-rainy-window.json"
+      },
+      {
+        "id": "mood-joy-sunny-picnic",
+        "title": "Mood · Sunny Picnic",
+        "path": "terminal/mood-joy-sunny-picnic.json"
+      },
+      {
+        "id": "mood-tired-forest-rest",
+        "title": "Mood · Forest Rest",
+        "path": "terminal/mood-tired-forest-rest.json"
+      },
+      {
+        "id": "mood-angry-cool-ocean",
+        "title": "Mood · Cool Ocean",
+        "path": "terminal/mood-angry-cool-ocean.json"
+      },
+      {
+        "id": "mood-excited-neon-festival",
+        "title": "Mood · Neon Festival",
+        "path": "terminal/mood-excited-neon-festival.json"
+      },
+      {
+        "id": "mood-calm-morning-tea",
+        "title": "Mood · Morning Tea",
+        "path": "terminal/mood-calm-morning-tea.json"
+      },
+      {
+        "id": "fun-midnight-ramen",
+        "title": "Fun · Midnight Ramen",
+        "path": "terminal/fun-midnight-ramen.json"
+      },
+      {
+        "id": "fun-retro-phosphor",
+        "title": "Fun · Retro Phosphor",
+        "path": "terminal/fun-retro-phosphor.json"
+      },
+      {
+        "id": "fun-blueprint",
+        "title": "Fun · Blueprint",
+        "path": "terminal/fun-blueprint.json"
+      },
+      {
+        "id": "fun-cherry-blossom-night",
+        "title": "Fun · Cherry Blossom Night",
+        "path": "terminal/fun-cherry-blossom-night.json"
+      },
+      {
+        "id": "fun-mint-chocolate",
+        "title": "Fun · Mint Chocolate",
+        "path": "terminal/fun-mint-chocolate.json"
+      },
+      {
+        "id": "fun-rust-and-steel",
+        "title": "Fun · Rust & Steel",
+        "path": "terminal/fun-rust-and-steel.json"
+      },
+      {
+        "id": "fun-jeju-tangerine",
+        "title": "Fun · Jeju Tangerine",
+        "path": "terminal/fun-jeju-tangerine.json"
+      },
+      {
+        "id": "fun-error-404",
+        "title": "Fun · Error 404",
+        "path": "terminal/fun-error-404.json"
+      }
+    ]
+  }
+}

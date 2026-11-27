@@ -1,0 +1,25 @@
+name: Fun · Retro Phosphor
+accent: "#7dff9c"
+cursor: "#b8ffca"
+background: "#050d06"
+foreground: "#4dff7a"
+details: darker
+terminal_colors:
+  bright:
+    black: "#2a5a35"
+    blue: "#4fdd76"
+    cyan: "#7affe6"
+    green: "#7dff9c"
+    magenta: "#96ffcf"
+    red: "#e0ff8a"
+    white: "#e0ffe8"
+    yellow: "#ccff80"
+  normal:
+    black: "#0f2a16"
+    blue: "#1fb84a"
+    cyan: "#2affd0"
+    green: "#33ff66"
+    magenta: "#5cffb0"
+    red: "#c8ff4d"
+    white: "#9dffb4"
+    yellow: "#a8ff3a"

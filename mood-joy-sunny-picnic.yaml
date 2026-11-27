@@ -1,0 +1,25 @@
+name: Mood · Sunny Picnic
+accent: "#ffb000"
+cursor: "#ff6f91"
+background: "#fff8e7"
+foreground: "#3b3226"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#7a6c55"
+    blue: "#4c8df0"
+    cyan: "#21b8b4"
+    green: "#56b844"
+    magenta: "#e05cbb"
+    red: "#ff6a5c"
+    white: "#ffffff"
+    yellow: "#e0a200"
+  normal:
+    black: "#3b3226"
+    blue: "#2f6fd6"
+    cyan: "#0f9d9a"
+    green: "#3c9a2e"
+    magenta: "#c2409e"
+    red: "#e0473a"
+    white: "#d9cdb5"
+    yellow: "#c98a00"

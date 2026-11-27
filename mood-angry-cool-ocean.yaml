@@ -1,0 +1,25 @@
+name: Mood · Cool Ocean
+accent: "#5fd3e8"
+cursor: "#a0f0ff"
+background: "#0d1b2a"
+foreground: "#d6ecf3"
+details: darker
+terminal_colors:
+  bright:
+    black: "#355270"
+    blue: "#6db3f2"
+    cyan: "#5fd3e8"
+    green: "#7fe3c4"
+    magenta: "#b0b3f5"
+    red: "#f29daa"
+    white: "#f0fbff"
+    yellow: "#f5e49d"
+  normal:
+    black: "#1b2d40"
+    blue: "#3a8fd9"
+    cyan: "#3cc0d4"
+    green: "#4fc9a3"
+    magenta: "#8c8fe0"
+    red: "#e07a8a"
+    white: "#b5cdd8"
+    yellow: "#e6cf7a"

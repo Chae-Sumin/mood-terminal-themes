@@ -1,0 +1,25 @@
+name: Fun · Rust & Steel
+accent: "#d0672e"
+cursor: "#e89a5c"
+background: "#1f2326"
+foreground: "#d4d8dc"
+details: darker
+terminal_colors:
+  bright:
+    black: "#555e66"
+    blue: "#8eb0cc"
+    cyan: "#93c4c4"
+    green: "#adc08a"
+    magenta: "#c89aae"
+    red: "#e86a52"
+    white: "#eef1f3"
+    yellow: "#eec06a"
+  normal:
+    black: "#2c3236"
+    blue: "#6a8eaa"
+    cyan: "#6fa3a3"
+    green: "#8ca06a"
+    magenta: "#a87a8e"
+    red: "#c8452f"
+    white: "#aab2b8"
+    yellow: "#d9a441"

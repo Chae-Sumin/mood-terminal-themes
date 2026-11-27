@@ -1,0 +1,25 @@
+name: Fun · Midnight Ramen
+accent: "#e8452c"
+cursor: "#ffc93c"
+background: "#1e1512"
+foreground: "#f1e3cf"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5a453b"
+    blue: "#93b3e0"
+    cyan: "#94d6cb"
+    green: "#a3d46a"
+    magenta: "#ef8db0"
+    red: "#ff6e52"
+    white: "#fff4e3"
+    yellow: "#ffdf7a"
+  normal:
+    black: "#2e211c"
+    blue: "#6b8fc2"
+    cyan: "#6fb3a8"
+    green: "#7fb446"
+    magenta: "#c9658a"
+    red: "#e8452c"
+    white: "#d9c7ae"
+    yellow: "#ffc93c"

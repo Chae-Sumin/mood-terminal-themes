@@ -1,0 +1,25 @@
+name: Fun · Blueprint
+accent: "#ff5a4f"
+cursor: "#ffffff"
+background: "#0f3460"
+foreground: "#e8f0fa"
+details: darker
+terminal_colors:
+  bright:
+    black: "#4a6f9c"
+    blue: "#b8dcff"
+    cyan: "#aef0f8"
+    green: "#a8f0c4"
+    magenta: "#f8c4ee"
+    red: "#ff8a80"
+    white: "#ffffff"
+    yellow: "#fff0a8"
+  normal:
+    black: "#0a2547"
+    blue: "#8ec5ff"
+    cyan: "#7fe4f0"
+    green: "#7ee0a3"
+    magenta: "#f2a0e0"
+    red: "#ff5a4f"
+    white: "#c9d9ec"
+    yellow: "#ffe07a"

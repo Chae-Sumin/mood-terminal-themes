@@ -1,0 +1,25 @@
+name: Fun · Mint Chocolate
+accent: "#5fe0b8"
+cursor: "#f5ead8"
+background: "#2b1d16"
+foreground: "#b8f2e0"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6a5446"
+    blue: "#a6d2f0"
+    cyan: "#aef4ee"
+    green: "#9af2d6"
+    magenta: "#ecbcd4"
+    red: "#f29a86"
+    white: "#f5ead8"
+    yellow: "#f5d8a2"
+  normal:
+    black: "#3a2a21"
+    blue: "#7ab8e0"
+    cyan: "#7ae8e0"
+    green: "#5fe0b8"
+    magenta: "#d898b8"
+    red: "#e0705a"
+    white: "#d8c8b4"
+    yellow: "#e8c07a"

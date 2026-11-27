@@ -1,0 +1,25 @@
+name: Abyssal Bioluminescence
+accent: "#00ffc8"
+cursor: "#ff4fd8"
+background: "#050b14"
+foreground: "#c8f7ff"
+details: darker
+terminal_colors:
+  bright:
+    black: "#2a3f5c"
+    blue: "#5ab4ff"
+    cyan: "#7dfff0"
+    green: "#8affb0"
+    magenta: "#ff8af0"
+    red: "#ff7a8f"
+    white: "#f0fdff"
+    yellow: "#fff27a"
+  normal:
+    black: "#0f1a2b"
+    blue: "#2f7dff"
+    cyan: "#00e5d4"
+    green: "#3dffa0"
+    magenta: "#e040fb"
+    red: "#ff3d6e"
+    white: "#a9c7d8"
+    yellow: "#ffd23f"

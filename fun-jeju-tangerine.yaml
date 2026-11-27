@@ -1,0 +1,25 @@
+name: Fun · Jeju Tangerine
+accent: "#ff9a1f"
+cursor: "#ffb347"
+background: "#1a1c1c"
+foreground: "#ece6da"
+details: darker
+terminal_colors:
+  bright:
+    black: "#50544f"
+    blue: "#6cc0ec"
+    cyan: "#62ddd0"
+    green: "#a2cc6e"
+    magenta: "#dca0d4"
+    red: "#ff7a62"
+    white: "#fffaf0"
+    yellow: "#ffcf80"
+  normal:
+    black: "#2b2e2e"
+    blue: "#3f9fd0"
+    cyan: "#2fbfb0"
+    green: "#7caa4a"
+    magenta: "#c07ab8"
+    red: "#e5533d"
+    white: "#c8c2b6"
+    yellow: "#ffb347"

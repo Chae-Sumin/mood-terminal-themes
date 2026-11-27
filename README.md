@@ -1,0 +1,83 @@
+# 기분 터미널 테마
+
+기분별·재미용 터미널 색 테마 모음. Orca, Warp, iTerm2, macOS 터미널, Ghostty, Windows Terminal용 파일을 받을 수 있다.
+
+**페이지:** https://chae-sumin.github.io/mood-terminal-themes/
+
+**라이선스:** MIT (`LICENSE`). 테마 색과 코드 모두 출처만 남기면 자유롭게 쓸 수 있다. 페이지가 불러오는 JSZip(MIT)과 폰트(IBM Plex Sans KR, JetBrains Mono, OFL)는 CDN에서 불러오며 레포에 포함하지 않는다
+
+## 폴더 구조
+
+| 경로 | 내용 |
+|---|---|
+| `*.yaml` | **테마 원본** (Warp 형식). 모든 결과물은 여기서 만들어진다 |
+| `tools/themes-meta.py` | 페이지에 올릴 테마 목록·순서·설명. **여기에 없는 테마는 페이지와 Orca 플러그인에 안 들어간다** |
+| `tools/build-all.sh` | 전체 빌드 (아래 결과물을 모두 다시 만듦) |
+| `tools/build-themes-json.py` | yaml → `site/themes.json` |
+| `tools/apple-terminal.swift` | `themes.json`에 macOS 터미널(.terminal) 프로필 추가 (색을 sRGB로 정확히 저장, macOS 필요) |
+| `tools/build-orca-plugin.js` | `site/index.html`의 생성 코드로 Orca 플러그인 폴더 생성 |
+| `tools/build-pages.sh` | `site/` → `_site/` (GitHub Pages용 문서 뼈대 추가). GitHub Actions가 실행한다 |
+| `make-preview.py` → `preview.html` | 로컬 미리보기 (폴더의 모든 yaml 표시, 레포에는 안 올림) |
+| `preview-theme.sh` | 터미널에서 테마 색 출력 (`./preview-theme.sh 파일.yaml`, 트루컬러 터미널 앱에서 실행) |
+| `site/index.html`, `site/themes.json` | 공유 페이지 |
+| `orca-plugin/mood-terminal-themes/` | Orca 플러그인. **Orca가 이 경로에서 설치했으므로 옮기거나 지우지 않는다** |
+| `.github/workflows/pages.yml` | `main`에 push하면 페이지 배포 |
+
+## 테마 규칙
+
+- **파일 이름**: 소문자-하이픈. 분류 접두사를 붙인다.
+  - `mood-<기분>-<이름>.yaml`: 기분별 테마 (매일 쓰기 좋은, 가독성 우선)
+  - `fun-<이름>.yaml`: 재미용 테마 (콘셉트 우선). 페이지에서 `fun-` 접두사로 따로 묶인다
+  - 접두사 없는 것(`after-hours-lamp`, `abyssal-bioluminescence`)은 기분별 묶음에 들어간다
+- **`name`**: `Mood · 이름`, `Fun · 이름` 형식. 페이지 카드에서는 접두사를 떼고 보여준다
+- **yaml 형식**: `accent`, `cursor`, `background`, `foreground`, `details`, `terminal_colors.normal/bright`의 8색(black, red, green, yellow, blue, magenta, cyan, white). 색은 모두 `"#rrggbb"`
+- **`details`**: 어두운 배경은 `darker`, 밝은 배경은 `lighter`. 페이지의 다크/라이트 구분과 Orca의 `mode`가 이 값으로 정해진다
+- **가독성**: 글씨는 다 보여야 한다. 특히 `foreground`와 normal 색들이 배경 위에서 읽히는지 확인
+- **창작만**: 기존 유명 테마를 베끼거나 이름을 따오지 않는다. 남의 테마 파일은 레포에 올리지 않는다
+- **설명 문구**: `themes-meta.py`에 (기분 라벨, 한 줄 설명). 공개 레포이므로 실명·개인 정보는 넣지 않는다
+
+## 새 테마 추가·수정 순서
+
+1. yaml 파일을 만들거나 고친다
+2. 새 테마면 `tools/themes-meta.py`의 `META`에 한 줄 추가 (원하는 표시 순서 위치에)
+3. 빌드: `tools/build-all.sh`
+   - 마지막에 `orca plugin valid`가 나와야 정상
+4. 확인: `open preview.html`
+5. Orca 반영 (아래)
+6. 커밋하고 `git push` → GitHub Actions가 페이지를 다시 배포한다
+
+## Orca 플러그인 반영
+
+- 플러그인 키: `local.mood-terminal-themes` (테마만 있는 플러그인이라 승인 불필요)
+- **버전을 올려야 업데이트된다.** `site/index.html`의 `orcaPlugin()` 안 `version:"x.y.z"`를 올린 뒤 `tools/build-all.sh`
+- 반영: `orca plugin update local.mood-terminal-themes`
+- 처음 설치(또는 재설치): `orca plugin install <이 레포 경로>/orca-plugin/mood-terminal-themes`
+- Orca 테마 JSON은 정해진 키만 허용한다 (모르는 키는 validate에서 거부): `background`, `foreground`, `cursor`, `cursorAccent`, `selectionBackground`, 8색, `bright*` 8색. 배경 이미지·그라데이션은 불가
+- Orca는 선택한 터미널 테마 색으로 Claude CLI 테마(`~/.claude/themes/orca.json`)도 맞춰준다
+
+## 공유 페이지
+
+- GitHub Pages: `main`에 push하면 `.github/workflows/pages.yml`이 `tools/build-pages.sh`로 `_site/`를 만들어 배포한다
+- 받기 버튼: Claude Artifact 안에서 열면 Claude 저장 기능(`downloads`)을, 그 밖(GitHub Pages 등)에서는 일반 브라우저 다운로드를 쓴다. 코드는 `site/index.html`의 `save()` 하나
+- `site/index.html`에는 문서 뼈대(doctype, charset)를 넣지 않는다. Pages용 뼈대는 `build-pages.sh`가 붙인다 (Claude Artifact로 올릴 때도 그대로 쓸 수 있게)
+- Claude Artifact로 올릴 경우: `site/index.html` + `files: {"themes.json": "site/themes.json"}` + `capabilities: {"downloads": true}` + icon `palette`
+
+## 페이지가 만드는 형식
+
+많이 쓰는 순서(대략적인 추정)로 페이지 버튼과 이 표를 정렬한다. 처음 열면 iTerm2가 선택돼 있다.
+
+| 터미널 | 파일 | 비고 |
+|---|---|---|
+| iTerm2 | `.itermcolors` | sRGB plist |
+| Windows Terminal | `.json` scheme | magenta는 `purple`로 매핑 |
+| macOS 터미널 | `.terminal` | 강조색 없음. 배경·글자·커서·16색만 |
+| Warp | `.yaml` | 원본 그대로. `~/.warp/themes/` |
+| Ghostty | 확장자 없는 테마 파일 | `~/.config/ghostty/themes/`, 설정에 `theme = 이름` |
+| Orca | 플러그인 폴더 (zip) | `orca plugin install 폴더` |
+
+형식을 고치려면 `site/index.html`의 `iterm()`, `ghostty()`, `wtScheme()`, `orcaTheme()`, `orcaPlugin()`을 수정한다. Orca 플러그인도 같은 코드로 만들어지므로 같이 바뀐다.
+
+## 검증된 것 / 안 된 것
+
+- 검증됨: Orca 플러그인 validate 통과·설치, iTerm2/macOS 터미널 파일 `plutil -lint` 통과, macOS 터미널 색 값 복원 정확
+- 아직 안 됨: 페이지에서 실제 다운로드, 각 터미널에 실제 설치해서 적용
