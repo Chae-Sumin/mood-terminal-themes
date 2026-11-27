@@ -71,7 +71,7 @@
 |---|---|---|
 | iTerm2 | `.itermcolors` | sRGB plist |
 | Windows Terminal | `.json` scheme | magenta는 `purple`로 매핑 |
-| macOS 터미널 | `.terminal` | 강조색 없음. 배경·글자·커서·16색만 |
+| macOS 터미널 | `.terminal` | 강조색 없음. 배경·글자·커서·16색만. 웹에서 받은 파일은 더블클릭하면 Gatekeeper가 막으므로 설정 → 프로파일 → 가져오기로 안내 |
 | Warp | `.yaml` | 원본 그대로. `~/.warp/themes/` |
 | Ghostty | 확장자 없는 테마 파일 | `~/.config/ghostty/themes/`, 설정에 `theme = 이름` |
 | Orca | 플러그인 폴더 (zip) | `orca plugin install 폴더` |
