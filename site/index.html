@@ -374,6 +374,13 @@ document.getElementById("grid").addEventListener("change", e => {
 });
 document.getElementById("selDl").addEventListener("click", () => { if (selected.size) pack(picked(), "-selected"); });
 document.getElementById("selClear").addEventListener("click", () => { selected.clear(); render(); });
+/* 카드 빈 곳을 더블클릭하면 선택 체크박스를 토글 (버튼·체크박스 자체는 제외) */
+document.getElementById("grid").addEventListener("dblclick", e => {
+  if (e.target.closest("button, input, label, a")) return;
+  const box = e.target.closest(".card")?.querySelector("input[data-pick]"); if (!box) return;
+  getSelection()?.removeAllRanges();   // 더블클릭으로 잡힌 글자 선택 해제
+  box.checked = !box.checked; box.dispatchEvent(new Event("change", {bubbles: true}));
+});
 document.getElementById("selAll").addEventListener("click", () => { lastShown.forEach(i => selected.add(i)); render(); });
 document.getElementById("grass").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;

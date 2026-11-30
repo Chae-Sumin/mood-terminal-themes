@@ -1,0 +1,25 @@
+name: Daily · Mild Cloud Break
+accent: "#ff9e7a"
+cursor: "#ffc58f"
+background: "#221d26"
+foreground: "#ece4d9"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6a6072"
+    blue: "#aec2f0"
+    cyan: "#9fdfd7"
+    green: "#b5dfa4"
+    magenta: "#e6b6ea"
+    red: "#ff958a"
+    white: "#f7f1e8"
+    yellow: "#ffd98e"
+  normal:
+    black: "#322b38"
+    blue: "#8fa9e0"
+    cyan: "#7fc8c0"
+    green: "#9bc98a"
+    magenta: "#d39ad8"
+    red: "#f0776c"
+    white: "#cfc6bb"
+    yellow: "#f2c46d"
