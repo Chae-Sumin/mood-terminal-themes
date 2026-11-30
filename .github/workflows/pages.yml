@@ -2,7 +2,7 @@ name: Deploy Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "tools/build-pages.sh", ".github/workflows/pages.yml"]
+    paths: ["site/**", "daily/**", "tools/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,12 +13,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest   # 데일리 테마의 macOS 터미널 파일을 swift로 만들어야 해서
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/build-daily-json.py
+      - run: cd site && swift ../tools/apple-terminal.swift daily.json
       - run: tools/build-pages.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

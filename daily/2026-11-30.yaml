@@ -1,0 +1,25 @@
+name: Daily · Sun Through Clouds
+accent: "#d0801f"
+cursor: "#d0801f"
+background: "#eef1f4"
+foreground: "#2f3a48"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#6b7686"
+    blue: "#4f84c4"
+    cyan: "#379b9b"
+    green: "#5a9a46"
+    magenta: "#a06cbf"
+    red: "#d65f52"
+    white: "#a9b1bd"
+    yellow: "#b07c14"
+  normal:
+    black: "#2f3a48"
+    blue: "#3a6fb0"
+    cyan: "#2a7f80"
+    green: "#4b8338"
+    magenta: "#8a55a8"
+    red: "#c0473b"
+    white: "#7d8797"
+    yellow: "#946508"

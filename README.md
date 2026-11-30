@@ -20,6 +20,8 @@
 | `tools/make-preview.py` → `preview.html` | 로컬 미리보기 (`themes/`의 모든 yaml 표시, 레포에는 안 올림) |
 | `tools/preview-theme.sh` | 터미널에서 테마 색 출력 (`tools/preview-theme.sh themes/파일.yaml`, 트루컬러 터미널 앱에서 실행) |
 | `site/index.html`, `site/themes.json` | 공유 페이지 |
+| `daily/YYYY-MM-DD.yaml`, `.json` | 데일리 테마 원본(yaml)과 그날 날씨·설명(json). 아래 "데일리 테마" 참고 |
+| `tools/build-daily-json.py` | `daily/` → `site/daily.json` (커밋 안 함. GitHub Actions가 만든다) |
 | `orca-plugin/mood-terminal-themes/` | Orca 플러그인. **Orca가 이 경로에서 설치했으므로 옮기거나 지우지 않는다** |
 | `.github/workflows/pages.yml` | `main`에 push하면 페이지 배포 |
 
@@ -62,6 +64,22 @@
 - 받기 버튼: Claude Artifact 안에서 열면 Claude 저장 기능(`downloads`)을, 그 밖(GitHub Pages 등)에서는 일반 브라우저 다운로드를 쓴다. 코드는 `site/index.html`의 `save()` 하나
 - `site/index.html`에는 문서 뼈대(doctype, charset)를 넣지 않는다. Pages용 뼈대는 `build-pages.sh`가 붙인다 (Claude Artifact로 올릴 때도 그대로 쓸 수 있게)
 - Claude Artifact로 올릴 경우: `site/index.html` + `files: {"themes.json": "site/themes.json"}` + `capabilities: {"downloads": true}` + icon `palette`
+
+## 데일리 테마
+
+매일 아침 Claude 예약 작업(클라우드)이 서울 날씨를 보고 그날 테마를 하나 만들어 `main`에 push한다. 페이지: `/daily/`
+
+- 파일: `daily/YYYY-MM-DD.yaml` (테마, 위 yaml 형식과 같음) + `daily/YYYY-MM-DD.json` (날씨·설명)
+  - yaml `name`: `Daily · 영어 이름`
+  - json: `{"date", "weather"(한국어 한두 단어), "tmin", "tmax", "rain_prob", "wind_kmh", "desc"(한국어 한두 문장)}`
+- 날씨와 기온을 색으로 옮긴다. 맑음/흐림/비/눈, 덥고 추움, 바람 등이 색과 밝기·대비에 드러나게. 낮이 맑으면 라이트도 좋다
+- 테마 규칙(가독성, 창작만, 개인 정보 없음)은 위와 같다. 기존 테마나 최근 데일리와 너무 비슷하지 않게
+- 위치는 "서울"로만 적는다. 더 자세한 위치는 레포에 넣지 않는다
+- `themes-meta.py`와 Orca 플러그인에는 넣지 않는다 (매일 버전이 올라가지 않게). 페이지에서만 받는다
+- 같은 날짜 파일이 이미 있으면 새로 만들지 않는다
+- 배포: `daily/`가 바뀌면 Actions(macOS 러너)가 `build-daily-json.py` → `apple-terminal.swift daily.json` → `build-pages.sh` 순서로 만든다
+  - 데일리 페이지는 같은 `site/index.html`에 `window.MTT_DAILY = true`를 붙여 `_site/daily/index.html`로 만든 것
+- 로컬 확인: `python3 tools/build-daily-json.py && (cd site && swift ../tools/apple-terminal.swift daily.json) && tools/build-pages.sh` 후 `_site/`를 로컬 서버로 연다
 
 ## 페이지가 만드는 형식
 

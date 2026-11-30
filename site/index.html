@@ -23,6 +23,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 header{display:flex;flex-direction:column;gap:6px}
 h1{font-size:28px;margin:0;letter-spacing:-.01em;text-wrap:balance}
 header p{margin:0;color:var(--muted);max-width:62ch}
+header p + p{margin-top:8px}header a{color:var(--fg);text-underline-offset:3px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;
   display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -65,8 +66,9 @@ code{font:13px var(--mono);background:var(--chip);padding:1px 6px;border-radius:
 
 <div class="wrap">
   <header>
-    <h1>기분 터미널 테마</h1>
-    <p>그날 기분에 맞춰 고르는 터미널 색 테마 모음이에요. 쓰는 터미널을 고른 뒤 마음에 드는 테마를 받으세요.</p>
+    <h1 id="hTitle">기분 터미널 테마</h1>
+    <p id="hDesc">그날 기분에 맞춰 고르는 터미널 색 테마 모음이에요. 쓰는 터미널을 고른 뒤 마음에 드는 테마를 받으세요.</p>
+    <p><a id="hLink" href="daily/">오늘 날씨로 만든 데일리 테마 보기 →</a></p>
   </header>
 
   <div class="bar">
@@ -105,6 +107,8 @@ const TERMS = {
     steps:["설정 → 왼쪽 아래 'JSON 파일 열기'로 <code>settings.json</code> 을 엽니다.","받은 JSON 내용을 <code>\"schemes\": [ ... ]</code> 배열 안에 붙여 넣습니다.","프로필의 <code>\"colorScheme\"</code> 값을 테마 이름으로 바꾸거나, 설정 화면의 프로필 → 모양 → 색 구성표에서 고릅니다."],
     note:"전체 받기를 누르면 모든 테마가 들어 있는 배열 하나로 받아져요."}
 };
+/* 데일리 페이지(_site/daily/)는 build-pages.sh가 window.MTT_DAILY = true 를 앞에 붙인 같은 파일 */
+const DAILY = window.MTT_DAILY === true;
 const ORDER = ["iterm","wt","apple","warp","ghostty","orca"];
 const N = ["black","red","green","yellow","blue","magenta","cyan","white"];
 let themes = [], term = "iterm", downloads = null, tone = "all";
@@ -115,6 +119,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const isLight = t => t.details === "lighter";
 const pal = t => [...N.map(k => t.normal[k]), ...N.map(k => t.bright[k])];
 const fileBase = t => t.slug.replace(/^mood-/, "");
+const shortName = t => t.name.replace(/^(Mood|Fun|Daily) · /, "");
+const PACK = DAILY ? {id:"daily-terminal-themes", name:"데일리 터미널 테마", file:"daily-themes"} : {id:"mood-terminal-themes", name:"기분 터미널 테마", file:"mood-themes"};
 
 /* ---------- 각 터미널 형식 만들기 ---------- */
 function iterm(t){
@@ -184,14 +190,14 @@ async function one(t){
   save(`${fileBase(t)}-${term}.zip`, await zip.generateAsync({type:"blob"}));
 }
 async function all(){
-  if (term === "wt") return save("mood-themes-windows-terminal.json", JSON.stringify(themes.map(wtScheme), null, 2) + "\n");
+  if (term === "wt") return save(`${PACK.file}-windows-terminal.json`, JSON.stringify(themes.map(wtScheme), null, 2) + "\n");
   const zip = new JSZip();
   if (term === "orca") {
-    const dir = zip.folder("mood-terminal-themes");
-    dir.file("orca-plugin.json", orcaPlugin(themes, "mood-terminal-themes", "기분 터미널 테마"));
+    const dir = zip.folder(PACK.id);
+    dir.file("orca-plugin.json", orcaPlugin(themes, PACK.id, PACK.name));
     themes.forEach(t => dir.file(`terminal/${t.slug}.json`, orcaTheme(t)));
   } else themes.forEach(t => addTo(zip, term, t));
-  save(`mood-themes-${term}.zip`, await zip.generateAsync({type:"blob"}));
+  save(`${PACK.file}-${term}.zip`, await zip.generateAsync({type:"blob"}));
 }
 
 /* ---------- 화면 ---------- */
@@ -223,7 +229,7 @@ function render(){
       <div class="term" style="background:${t.bg};color:${t.fg}">${sample(t)}</div>
       <div class="info">
         <div class="row"><span class="mood">${esc(t.mood)}</span><span class="mood tone">${isLight(t) ? "☀ 라이트" : "☾ 다크"}</span></div>
-        <h3>${esc(t.name.replace(/^(Mood|Fun) · /,""))}</h3>
+        <h3>${esc(shortName(t))}</h3>
         <p>${esc(t.desc)}</p>
         <div class="sw" aria-hidden="true">${pal(t).map(h => `<span style="background:${h}" title="${h}"></span>`).join("")}</div>
         <div class="row">
@@ -233,7 +239,10 @@ function render(){
       </div>
     </article>`;
   const shown = themes.map((t, i) => ({t, i})).filter(({t}) => tone === "all" || (tone === "light") === isLight(t));
-  const groups = [
+  const groups = DAILY ? [
+    ["오늘의 테마", "서울 아침 날씨와 최저·최고 기온을 보고 Claude가 매일 아침 하나씩 만들어요.", x => x.i === 0],
+    ["지난 날", "지금까지 만든 데일리 테마예요. 최근 날짜가 먼저 나와요.", x => x.i > 0]
+  ] : [
     ["기분별 테마", "매일 쓰기 좋게 가독성을 먼저 챙긴 테마예요.", x => !x.t.slug.startsWith("fun-")],
     ["재미용 테마", "콘셉트가 먼저인 테마예요. 글씨는 다 보이지만 오래 쓰기엔 튈 수 있어요.", x => x.t.slug.startsWith("fun-")]
   ].map(([h, p, f]) => [h, p, shown.filter(f)]).filter(g => g[2].length);
@@ -256,7 +265,14 @@ document.getElementById("grid").addEventListener("click", e => {
 });
 document.getElementById("all").addEventListener("click", all);
 
+if (DAILY) {
+  document.title = "데일리 터미널 테마";
+  document.getElementById("hTitle").textContent = "데일리 터미널 테마";
+  document.getElementById("hDesc").textContent = "매일 아침 서울 날씨를 보고 만드는 그날의 터미널 색 테마예요. 쓰는 터미널을 고른 뒤 받으세요.";
+  Object.assign(document.getElementById("hLink"), {href:"../", textContent:"← 기분별·재미용 테마 보기"});
+  document.getElementById("all").textContent = "지금까지 데일리 테마 한 번에 받기";
+}
 render();
-fetch("themes.json").then(r => r.json()).then(d => { themes = d; render(); })
+fetch(DAILY ? "daily.json" : "themes.json").then(r => r.json()).then(d => { themes = d; render(); })
   .catch(() => { document.getElementById("grid").innerHTML = '<p class="note">테마 목록을 불러오지 못했어요. 새로고침해 주세요.</p>'; });
 </script>

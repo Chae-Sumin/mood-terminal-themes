@@ -1,5 +1,6 @@
 import AppKit
-let url = URL(fileURLWithPath: "themes.json")
+// 인자로 파일 이름을 받는다 (기본 themes.json, 데일리는 daily.json)
+let url = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "themes.json")
 var arr = try! JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [[String: Any]]
 func col(_ h: String) -> Data {
   var v: UInt64 = 0; Scanner(string: String(h.dropFirst())).scanHexInt64(&v)

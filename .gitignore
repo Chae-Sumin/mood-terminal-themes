@@ -8,3 +8,5 @@ _site/
 # 개인 환경 메모 (Claude Code가 자동으로 읽음, 레포에 올리지 않음)
 CLAUDE.local.md
 __pycache__/
+# 데일리 테마 목록 (GitHub Actions가 daily/에서 만듦)
+site/daily.json
