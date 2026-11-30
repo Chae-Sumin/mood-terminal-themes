@@ -61,6 +61,8 @@
 
 - GitHub Pages: `main`에 push하면 `.github/workflows/pages.yml`이 `tools/build-pages.sh`로 `_site/`를 만들어 배포한다
   - 레포 설정: Pages 소스는 GitHub Actions, `github-pages` 환경의 배포 허용 브랜치에 `main`이 있어야 한다 (없으면 "not allowed to deploy"로 실패)
+- 카드마다 "선택" 체크박스가 있고, "선택한 N개 받기"로 고른 것만 한 파일(zip, Windows Terminal은 JSON 배열)로 받는다. 전체 받기와 같은 `pack()`을 쓴다
+- 데일리 페이지 위에는 깃허브 잔디 같은 날짜 칸이 있다. 칸 하나를 배경색/강조색 반반(대각선)으로 칠하고, 누르면 그날 카드로 이동한다 (`grass()`)
 - 받기 버튼: Claude Artifact 안에서 열면 Claude 저장 기능(`downloads`)을, 그 밖(GitHub Pages 등)에서는 일반 브라우저 다운로드를 쓴다. 코드는 `site/index.html`의 `save()` 하나
 - `site/index.html`에는 문서 뼈대(doctype, charset)를 넣지 않는다. Pages용 뼈대는 `build-pages.sh`가 붙인다 (Claude Artifact로 올릴 때도 그대로 쓸 수 있게)
 - Claude Artifact로 올릴 경우: `site/index.html` + `files: {"themes.json": "site/themes.json"}` + `capabilities: {"downloads": true}` + icon `palette`

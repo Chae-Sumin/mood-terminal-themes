@@ -17,6 +17,7 @@
   --bg:#16181c; --panel:#1e2126; --fg:#e8e6e1; --muted:#9a9ea6; --line:#30343b;
   --accent:#e9a95e; --accent-fg:#1a1510; --chip:#2a2e35; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
@@ -54,6 +55,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sw span{height:14px;border-radius:3px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hex{font:12px var(--mono);color:var(--muted)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;margin-left:auto;user-select:none}
+.pick input{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.grass-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.grass-wrap h2{margin:0;font-size:18px}
+.grass-wrap p{margin:0;color:var(--muted);font-size:13px}
+.grass-scroll{overflow-x:auto;padding-bottom:4px}
+.grass{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(7,14px);gap:3px;width:max-content}
+.grass .mo{font-size:11px;color:var(--muted);height:16px;width:14px;white-space:nowrap;overflow:visible}
+.grass .d{width:14px;height:14px;border-radius:3px;background:var(--chip);border:0;padding:0}
+.grass .d.on{cursor:pointer;box-shadow:inset 0 0 0 1px rgb(127 127 127 / .35)}
+.grass .d.on:hover,.grass .d.on:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grass .d.today{box-shadow:inset 0 0 0 1px var(--fg)}
+.grass .d.out{visibility:hidden}
 .guide{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .guide h2{margin:0;font-size:18px}
 .guide ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
@@ -76,8 +92,14 @@ code{font:13px var(--mono);background:var(--chip);padding:1px 6px;border-radius:
       <div class="seg" id="terms" role="group" aria-label="터미널 선택"></div>
       <div class="seg" id="tone" role="group" aria-label="밝기 선택"></div>
     </div>
-    <button class="btn ghost" id="all" type="button">전체 테마 한 번에 받기</button>
+    <div class="acts">
+      <button class="btn" id="selDl" type="button" disabled>선택한 테마 받기</button>
+      <button class="btn ghost" id="selClear" type="button" hidden>선택 해제</button>
+      <button class="btn ghost" id="all" type="button">전체 테마 한 번에 받기</button>
+    </div>
   </div>
+
+  <section class="grass-wrap" id="grass" hidden></section>
 
   <div class="groups" id="grid"><p class="note">테마를 불러오는 중…</p></div>
 
@@ -112,6 +134,7 @@ const DAILY = window.MTT_DAILY === true;
 const ORDER = ["iterm","wt","apple","warp","ghostty","orca"];
 const N = ["black","red","green","yellow","blue","magenta","cyan","white"];
 let themes = [], term = "iterm", downloads = null, tone = "all";
+const selected = new Set();   // 체크한 테마의 themes 인덱스
 const TONES = [["all","전체"],["dark","☾ 다크"],["light","☀ 라이트"]];
 try { const s = localStorage.getItem("mtt-term"); if (s && TERMS[s]) term = s; } catch(e) {}
 
@@ -189,16 +212,20 @@ async function one(t){
   } else addTo(zip, term, t);
   save(`${fileBase(t)}-${term}.zip`, await zip.generateAsync({type:"blob"}));
 }
-async function all(){
-  if (term === "wt") return save(`${PACK.file}-windows-terminal.json`, JSON.stringify(themes.map(wtScheme), null, 2) + "\n");
+/* 여러 개를 한 파일로: 전체 받기와 선택 받기가 같이 쓴다 */
+async function pack(list, tag){
+  if (list.length === 1) return one(list[0]);
+  if (term === "wt") return save(`${PACK.file}${tag}-windows-terminal.json`, JSON.stringify(list.map(wtScheme), null, 2) + "\n");
   const zip = new JSZip();
   if (term === "orca") {
     const dir = zip.folder(PACK.id);
-    dir.file("orca-plugin.json", orcaPlugin(themes, PACK.id, PACK.name));
-    themes.forEach(t => dir.file(`terminal/${t.slug}.json`, orcaTheme(t)));
-  } else themes.forEach(t => addTo(zip, term, t));
-  save(`${PACK.file}-${term}.zip`, await zip.generateAsync({type:"blob"}));
+    dir.file("orca-plugin.json", orcaPlugin(list, PACK.id, PACK.name));
+    list.forEach(t => dir.file(`terminal/${t.slug}.json`, orcaTheme(t)));
+  } else list.forEach(t => addTo(zip, term, t));
+  save(`${PACK.file}${tag}-${term}.zip`, await zip.generateAsync({type:"blob"}));
 }
+const all = () => pack(themes, "");
+const picked = () => [...selected].sort((a, b) => a - b).map(i => themes[i]);
 
 /* ---------- 화면 ---------- */
 let tt;
@@ -213,6 +240,37 @@ function sample(t){
    + `${p}ls\n  ${c("blue","docs/")}  ${c("cyan","scripts/")}  ${c("magenta","build.sh")}  ${b("white","app.log")}\n`
    + `${p}<span class="cur" style="background:${t.cursor}"></span>`;
 }
+function updateSel(){
+  const n = selected.size, b = document.getElementById("selDl");
+  b.disabled = !n; b.textContent = n ? `선택한 ${n}개 받기` : "선택한 테마 받기";
+  document.getElementById("selClear").hidden = !n;
+}
+/* 데일리: 깃허브 잔디처럼 날짜 칸. 칸 하나를 배경색/강조색 반반으로 칠함 */
+function grass(){
+  const el = document.getElementById("grass"); el.hidden = false;
+  const byDate = new Map(themes.map((t, i) => [t.date, i]));
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const first = themes.length ? new Date(themes[themes.length - 1].date + "T00:00") : today;
+  const start = new Date(Math.min(first, today - 7 * 17 * 864e5)); start.setDate(start.getDate() - start.getDay());   // 최소 18주, 일요일부터
+  let cells = "", lastMonth = -1;
+  for (let w = new Date(start); w <= today; w.setDate(w.getDate() + 7)) {
+    const m = w.getMonth();
+    cells += `<span class="mo">${m !== lastMonth ? (m + 1) + "월" : ""}</span>`; lastMonth = m;
+    for (let k = 0; k < 7; k++) {
+      const d = new Date(w); d.setDate(w.getDate() + k); const key = ymd(d), i = byDate.get(key);
+      if (d > today) { cells += `<span class="d out"></span>`; continue; }
+      if (i == null) { cells += `<span class="d${+d === +today ? " today" : ""}" title="${key} · 테마 없음"></span>`; continue; }
+      const t = themes[i];
+      cells += `<button type="button" class="d on" data-go="${i}" title="${key} · ${esc(shortName(t))} · ${esc(t.weather.weather)}"
+        aria-label="${key} ${esc(shortName(t))}" style="background:linear-gradient(135deg,${t.bg} 50%,${t.accent} 50%)"></button>`;
+    }
+  }
+  el.innerHTML = `<h2>기록 <span class="count">${themes.length}</span></h2>
+    <p>칸 하나가 하루예요. 왼쪽 위는 배경색, 오른쪽 아래는 강조색이에요. 누르면 그날 테마로 이동해요.</p>
+    <div class="grass-scroll"><div class="grass">${cells}</div></div>`;
+  const sc = el.querySelector(".grass-scroll"); sc.scrollLeft = sc.scrollWidth;
+}
 function render(){
   document.getElementById("terms").innerHTML = ORDER.map(k =>
     `<button type="button" data-k="${k}" aria-pressed="${k === term}">${TERMS[k].label}</button>`).join("");
@@ -225,7 +283,7 @@ function render(){
   document.getElementById("tone").innerHTML = TONES.map(([k, l]) =>
     `<button type="button" data-tone="${k}" aria-pressed="${k === tone}">${l}</button>`).join("");
   const card = (t, i) => `
-    <article class="card">
+    <article class="card${selected.has(i) ? " sel" : ""}" id="t-${esc(t.slug)}">
       <div class="term" style="background:${t.bg};color:${t.fg}">${sample(t)}</div>
       <div class="info">
         <div class="row"><span class="mood">${esc(t.mood)}</span><span class="mood tone">${isLight(t) ? "☀ 라이트" : "☾ 다크"}</span></div>
@@ -235,17 +293,20 @@ function render(){
         <div class="row">
           <button class="btn" type="button" data-i="${i}">${T.label}용 받기</button>
           <span class="hex">${t.bg} · ${t.fg}</span>
+          <label class="pick"><input type="checkbox" data-pick="${i}"${selected.has(i) ? " checked" : ""}> 선택</label>
         </div>
       </div>
     </article>`;
+  updateSel();
+  if (DAILY) grass();
   const shown = themes.map((t, i) => ({t, i})).filter(({t}) => tone === "all" || (tone === "light") === isLight(t));
-  const groups = DAILY ? [
+  const groups = (DAILY ? [
     ["오늘의 테마", "서울 아침 날씨와 최저·최고 기온을 보고 Claude가 매일 아침 하나씩 만들어요.", x => x.i === 0],
     ["지난 날", "지금까지 만든 데일리 테마예요. 최근 날짜가 먼저 나와요.", x => x.i > 0]
   ] : [
     ["기분별 테마", "매일 쓰기 좋게 가독성을 먼저 챙긴 테마예요.", x => !x.t.slug.startsWith("fun-")],
     ["재미용 테마", "콘셉트가 먼저인 테마예요. 글씨는 다 보이지만 오래 쓰기엔 튈 수 있어요.", x => x.t.slug.startsWith("fun-")]
-  ].map(([h, p, f]) => [h, p, shown.filter(f)]).filter(g => g[2].length);
+  ]).map(([h, p, f]) => [h, p, shown.filter(f)]).filter(g => g[2].length);
   document.getElementById("grid").innerHTML = groups.length ? groups.map(([h, p, items]) => `
     <section class="group">
       <div class="group-head"><h2>${h} <span class="count">${items.length}</span></h2><p>${p}</p></div>
@@ -264,6 +325,19 @@ document.getElementById("grid").addEventListener("click", e => {
   const i = e.target.closest("button[data-i]")?.dataset.i; if (i != null) one(themes[+i]);
 });
 document.getElementById("all").addEventListener("click", all);
+document.getElementById("grid").addEventListener("change", e => {
+  const i = e.target.dataset?.pick; if (i == null) return;
+  e.target.checked ? selected.add(+i) : selected.delete(+i);
+  e.target.closest(".card").classList.toggle("sel", e.target.checked); updateSel();
+});
+document.getElementById("selDl").addEventListener("click", () => { if (selected.size) pack(picked(), "-selected"); });
+document.getElementById("selClear").addEventListener("click", () => { selected.clear(); render(); });
+document.getElementById("grass").addEventListener("click", e => {
+  const i = e.target.closest("[data-go]")?.dataset.go; if (i == null) return;
+  if (tone !== "all") { tone = "all"; render(); }
+  const c = document.getElementById("t-" + themes[+i].slug);
+  c?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center"});
+});
 
 if (DAILY) {
   document.title = "데일리 터미널 테마";
