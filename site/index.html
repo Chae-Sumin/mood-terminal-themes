@@ -70,6 +70,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grass .d.on:hover,.grass .d.on:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .grass .d.today{box-shadow:inset 0 0 0 1px var(--fg)}
 .grass .d.out{visibility:hidden}
+.grass .d.dim{opacity:.28}
+.grass-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.grass-head h2{margin-right:auto}
+.nav{display:flex;align-items:center;gap:6px}
+.nav .btn{padding:4px 12px;font-size:16px;line-height:1.2}
+.nav .rl{font:500 14px var(--sans);min-width:9.5em;text-align:center}
 .guide{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .guide h2{margin:0;font-size:18px}
 .guide ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
@@ -94,6 +100,7 @@ code{font:13px var(--mono);background:var(--chip);padding:1px 6px;border-radius:
     </div>
     <div class="acts">
       <button class="btn" id="selDl" type="button" disabled>선택한 테마 받기</button>
+      <button class="btn ghost" id="selAll" type="button">보이는 테마 모두 선택</button>
       <button class="btn ghost" id="selClear" type="button" hidden>선택 해제</button>
       <button class="btn ghost" id="all" type="button">전체 테마 한 번에 받기</button>
     </div>
@@ -135,6 +142,7 @@ const ORDER = ["iterm","wt","apple","warp","ghostty","orca"];
 const N = ["black","red","green","yellow","blue","magenta","cyan","white"];
 let themes = [], term = "iterm", downloads = null, tone = "all";
 const selected = new Set();   // 체크한 테마의 themes 인덱스
+let lastShown = [];          // 지금 화면에 보이는 테마 인덱스 (보이는 것 전체 선택용)
 const TONES = [["all","전체"],["dark","☾ 다크"],["light","☀ 라이트"]];
 try { const s = localStorage.getItem("mtt-term"); if (s && TERMS[s]) term = s; } catch(e) {}
 
@@ -245,31 +253,63 @@ function updateSel(){
   b.disabled = !n; b.textContent = n ? `선택한 ${n}개 받기` : "선택한 테마 받기";
   document.getElementById("selClear").hidden = !n;
 }
-/* 데일리: 깃허브 잔디처럼 날짜 칸. 칸 하나를 배경색/강조색 반반으로 칠함 */
+/* ---------- 데일리: 기간(주/월/전체)과 잔디 기록 ---------- */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const day0 = s => new Date(s + "T00:00");
+const TODAY = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+let period = "week", anchor = new Date(TODAY);   // anchor가 들어 있는 주(일~토) 또는 달을 보여줌
+const PERIODS = [["week","주"],["month","월"],["all","전체"]];
+function range(){
+  if (period === "all") return null;
+  let a, b;
+  if (period === "week") { a = new Date(anchor); a.setDate(a.getDate() - a.getDay()); b = new Date(a); b.setDate(a.getDate() + 6); }
+  else { a = new Date(anchor.getFullYear(), anchor.getMonth(), 1); b = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0); }
+  return [ymd(a), ymd(b)];
+}
+const inRange = (t, r = range()) => !r || (t.date >= r[0] && t.date <= r[1]);
+function rangeLabel(){
+  const r = range(); if (!r) return "전체 기간";
+  const [a, b] = r.map(day0);
+  if (period === "month") return `${a.getFullYear()}년 ${a.getMonth() + 1}월`;
+  return `${a.getMonth() + 1}월 ${a.getDate()}일 ~ ${b.getMonth() + 1}월 ${b.getDate()}일`;
+}
+function shift(dir){
+  if (period === "week") anchor.setDate(anchor.getDate() + 7 * dir);
+  else anchor = new Date(anchor.getFullYear(), anchor.getMonth() + dir, 1);
+}
+/* 깃허브 잔디처럼 날짜 칸. 칸 하나를 배경색/강조색 반반으로 칠하고, 보고 있는 주/월은 진하게 */
 function grass(){
   const el = document.getElementById("grass"); el.hidden = false;
   const byDate = new Map(themes.map((t, i) => [t.date, i]));
-  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const first = themes.length ? new Date(themes[themes.length - 1].date + "T00:00") : today;
-  const start = new Date(Math.min(first, today - 7 * 17 * 864e5)); start.setDate(start.getDate() - start.getDay());   // 최소 18주, 일요일부터
+  const first = themes.length ? day0(themes[themes.length - 1].date) : TODAY;
+  const start = new Date(Math.min(first, TODAY - 7 * 17 * 864e5)); start.setDate(start.getDate() - start.getDay());   // 최소 18주, 일요일부터
+  const r = range();
   let cells = "", lastMonth = -1;
-  for (let w = new Date(start); w <= today; w.setDate(w.getDate() + 7)) {
+  for (let w = new Date(start); w <= TODAY; w.setDate(w.getDate() + 7)) {
     const m = w.getMonth();
     cells += `<span class="mo">${m !== lastMonth ? (m + 1) + "월" : ""}</span>`; lastMonth = m;
     for (let k = 0; k < 7; k++) {
       const d = new Date(w); d.setDate(w.getDate() + k); const key = ymd(d), i = byDate.get(key);
-      if (d > today) { cells += `<span class="d out"></span>`; continue; }
-      if (i == null) { cells += `<span class="d${+d === +today ? " today" : ""}" title="${key} · 테마 없음"></span>`; continue; }
+      if (d > TODAY) { cells += `<span class="d out"></span>`; continue; }
+      const cls = (r && (key < r[0] || key > r[1]) ? " dim" : "") + (+d === +TODAY ? " today" : "");
+      if (i == null) { cells += `<span class="d${cls}" title="${key} · 테마 없음"></span>`; continue; }
       const t = themes[i];
-      cells += `<button type="button" class="d on" data-go="${i}" title="${key} · ${esc(shortName(t))} · ${esc(t.weather.weather)}"
+      cells += `<button type="button" class="d on${cls}" data-go="${i}" title="${key} · ${esc(shortName(t))} · ${esc(t.weather.weather)}"
         aria-label="${key} ${esc(shortName(t))}" style="background:linear-gradient(135deg,${t.bg} 50%,${t.accent} 50%)"></button>`;
     }
   }
-  el.innerHTML = `<h2>기록 <span class="count">${themes.length}</span></h2>
-    <p>칸 하나가 하루예요. 왼쪽 위는 배경색, 오른쪽 아래는 강조색이에요. 누르면 그날 테마로 이동해요.</p>
+  const earliest = ymd(first), latest = ymd(TODAY);
+  el.innerHTML = `<div class="grass-head"><h2>기록 <span class="count">${themes.length}</span></h2>
+      <div class="seg" role="group" aria-label="기간">${PERIODS.map(([k, l]) => `<button type="button" data-period="${k}" aria-pressed="${k === period}">${l}</button>`).join("")}</div>
+      <div class="nav"${r ? "" : " hidden"}>
+        <button class="btn ghost" type="button" data-nav="-1" aria-label="이전"${r && r[0] <= earliest ? " disabled" : ""}>‹</button>
+        <span class="rl">${rangeLabel()}</span>
+        <button class="btn ghost" type="button" data-nav="1" aria-label="다음"${r && r[1] >= latest ? " disabled" : ""}>›</button>
+      </div></div>
+    <p>칸 하나가 하루예요. 왼쪽 위는 배경색, 오른쪽 아래는 강조색이에요. 진한 칸이 지금 보고 있는 기간이고, 칸을 누르면 그날 테마로 이동해요.</p>
     <div class="grass-scroll"><div class="grass">${cells}</div></div>`;
-  const sc = el.querySelector(".grass-scroll"); sc.scrollLeft = sc.scrollWidth;
+  const sc = el.querySelector(".grass-scroll"), on = el.querySelector(".d:not(.dim):not(.out)");
+  sc.scrollLeft = r && on ? on.offsetLeft - sc.clientWidth / 2 : sc.scrollWidth;
 }
 function render(){
   document.getElementById("terms").innerHTML = ORDER.map(k =>
@@ -299,10 +339,12 @@ function render(){
     </article>`;
   updateSel();
   if (DAILY) grass();
-  const shown = themes.map((t, i) => ({t, i})).filter(({t}) => tone === "all" || (tone === "light") === isLight(t));
+  const r = DAILY ? range() : null;
+  const shown = themes.map((t, i) => ({t, i})).filter(({t}) => (tone === "all" || (tone === "light") === isLight(t)) && (!DAILY || inRange(t, r)));
+  lastShown = shown.map(x => x.i);
   const groups = (DAILY ? [
     ["오늘의 테마", "서울 아침 날씨와 최저·최고 기온을 보고 Claude가 매일 아침 하나씩 만들어요.", x => x.i === 0],
-    ["지난 날", "지금까지 만든 데일리 테마예요. 최근 날짜가 먼저 나와요.", x => x.i > 0]
+    [period === "all" ? "지난 날" : rangeLabel(), "최근 날짜가 먼저 나와요. 기간은 위 기록에서 바꿀 수 있어요.", x => x.i > 0]
   ] : [
     ["기분별 테마", "매일 쓰기 좋게 가독성을 먼저 챙긴 테마예요.", x => !x.t.slug.startsWith("fun-")],
     ["재미용 테마", "콘셉트가 먼저인 테마예요. 글씨는 다 보이지만 오래 쓰기엔 튈 수 있어요.", x => x.t.slug.startsWith("fun-")]
@@ -332,10 +374,15 @@ document.getElementById("grid").addEventListener("change", e => {
 });
 document.getElementById("selDl").addEventListener("click", () => { if (selected.size) pack(picked(), "-selected"); });
 document.getElementById("selClear").addEventListener("click", () => { selected.clear(); render(); });
+document.getElementById("selAll").addEventListener("click", () => { lastShown.forEach(i => selected.add(i)); render(); });
 document.getElementById("grass").addEventListener("click", e => {
-  const i = e.target.closest("[data-go]")?.dataset.go; if (i == null) return;
-  if (tone !== "all") { tone = "all"; render(); }
-  const c = document.getElementById("t-" + themes[+i].slug);
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.period) { period = b.dataset.period; anchor = new Date(TODAY); return render(); }
+  if (b.dataset.nav) { shift(+b.dataset.nav); return render(); }
+  const i = b.dataset.go; if (i == null) return;
+  const t = themes[+i];
+  if (tone !== "all" || !inRange(t)) { tone = "all"; anchor = day0(t.date); render(); }   // 다른 주/월이면 그 기간으로 이동
+  const c = document.getElementById("t-" + t.slug);
   c?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center"});
 });
 
