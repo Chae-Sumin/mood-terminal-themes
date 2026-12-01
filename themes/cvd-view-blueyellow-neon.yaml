@@ -1,0 +1,25 @@
+name: CVD · Neon Festival, Blue-Yellow View
+accent: "#ff2b70"
+cursor: "#ffd0c3"
+background: "#110f15"
+foreground: "#f2ecf0"
+details: darker
+terminal_colors:
+  bright:
+    black: "#42414d"
+    blue: "#66b5c4"
+    cyan: "#32fbf4"
+    green: "#6efdec"
+    magenta: "#ff84a0"
+    red: "#ff7c8e"
+    white: "#ffffff"
+    yellow: "#ffe4d9"
+  normal:
+    black: "#24232c"
+    blue: "#009bb2"
+    cyan: "#00eae3"
+    green: "#00fbe3"
+    magenta: "#ff2b70"
+    red: "#ff1455"
+    white: "#c5c1c8"
+    yellow: "#ffd0c3"

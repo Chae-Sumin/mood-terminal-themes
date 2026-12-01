@@ -1,0 +1,25 @@
+name: CVD · Signal Dark
+accent: "#ff9a3c"
+cursor: "#f2e14a"
+background: "#14171c"
+foreground: "#e9e6df"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5b6270"
+    blue: "#aeacff"
+    cyan: "#c1f9e4"
+    green: "#a2cfe6"
+    magenta: "#deb2bd"
+    red: "#ff986d"
+    white: "#ffffff"
+    yellow: "#f7eb89"
+  normal:
+    black: "#2a2f38"
+    blue: "#8380ff"
+    cyan: "#a0f6d5"
+    green: "#70b5d9"
+    magenta: "#cd889a"
+    red: "#ff611e"
+    white: "#c9c6bf"
+    yellow: "#f2e14a"

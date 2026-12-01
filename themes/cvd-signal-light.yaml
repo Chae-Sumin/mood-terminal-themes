@@ -1,0 +1,25 @@
+name: CVD · Signal Light
+accent: "#c4410a"
+cursor: "#0b6fa8"
+background: "#f6f3ec"
+foreground: "#1f2329"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#000000"
+    blue: "#362a9d"
+    cyan: "#025934"
+    green: "#095783"
+    magenta: "#783954"
+    red: "#a50d18"
+    white: "#8c877d"
+    yellow: "#514e00"
+  normal:
+    black: "#2b2f36"
+    blue: "#4536c9"
+    cyan: "#027243"
+    green: "#0b6fa8"
+    magenta: "#9a496c"
+    red: "#d3111f"
+    white: "#d9d4c9"
+    yellow: "#686400"

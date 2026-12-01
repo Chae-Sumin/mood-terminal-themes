@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "mood-terminal-themes",
   "name": "기분 터미널 테마",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "description": "기분에 맞춰 고르는 터미널 색 테마",
   "engines": {
     "orca": ">=1.4.246"
@@ -89,6 +89,26 @@
         "id": "fun-error-404",
         "title": "Fun · Error 404",
         "path": "terminal/fun-error-404.json"
+      },
+      {
+        "id": "cvd-signal-dark",
+        "title": "CVD · Signal Dark",
+        "path": "terminal/cvd-signal-dark.json"
+      },
+      {
+        "id": "cvd-signal-light",
+        "title": "CVD · Signal Light",
+        "path": "terminal/cvd-signal-light.json"
+      },
+      {
+        "id": "cvd-view-redgreen-neon",
+        "title": "CVD · Neon Festival, Red-Green View",
+        "path": "terminal/cvd-view-redgreen-neon.json"
+      },
+      {
+        "id": "cvd-view-blueyellow-neon",
+        "title": "CVD · Neon Festival, Blue-Yellow View",
+        "path": "terminal/cvd-view-blueyellow-neon.json"
       }
     ]
   }

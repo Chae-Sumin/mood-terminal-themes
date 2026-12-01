@@ -18,6 +18,7 @@
 | `tools/build-orca-plugin.js` | `site/index.html`의 생성 코드로 Orca 플러그인 폴더 생성 |
 | `tools/build-pages.sh` | `site/` → `_site/` (GitHub Pages용 문서 뼈대 추가). GitHub Actions가 실행한다 |
 | `tools/make-preview.py` → `preview.html` | 로컬 미리보기 (`themes/`의 모든 yaml 표시, 레포에는 안 올림) |
+| `tools/cvd-check.py` | 색각 검사. 적색맹·녹색맹·청색맹 시뮬레이션에서 색끼리 차이(ΔE2000)와 대비를 출력 (`python3 tools/cvd-check.py themes/파일.yaml`). `--simulate deutan 원본.yaml`은 그 시야로 바꾼 yaml을 출력 |
 | `tools/preview-theme.sh` | 터미널에서 테마 색 출력 (`tools/preview-theme.sh themes/파일.yaml`, 트루컬러 터미널 앱에서 실행) |
 | `site/index.html`, `site/themes.json` | 공유 페이지 |
 | `daily/YYYY-MM-DD.yaml`, `.json` | 데일리 테마 원본(yaml)과 그날 날씨·설명(json). 아래 "데일리 테마" 참고 |
@@ -30,11 +31,15 @@
 - **파일 이름**: 소문자-하이픈. 분류 접두사를 붙인다.
   - `mood-<기분>-<이름>.yaml`: 기분별 테마 (매일 쓰기 좋은, 가독성 우선)
   - `fun-<이름>.yaml`: 재미용 테마 (콘셉트 우선). 페이지에서 `fun-` 접두사로 따로 묶인다
+  - `cvd-<이름>.yaml`: 색각 테마. 색약(색각 이상)을 위한 테마와, 기존 테마를 색약 시야로 바꾼 체험용(`cvd-view-<시야>-<원본>`, 시야는 `redgreen`(적록색맹, 녹색맹 시뮬레이션으로 대표) / `blueyellow`(청색맹)). 페이지에서 "색각 테마"로 따로 묶인다
   - 접두사 없는 것(`after-hours-lamp`, `abyssal-bioluminescence`)은 기분별 묶음에 들어간다
-- **`name`**: `Mood · 이름`, `Fun · 이름` 형식. 페이지 카드에서는 접두사를 떼고 보여준다
+- **`name`**: `Mood · 이름`, `Fun · 이름`, `CVD · 이름` 형식. 페이지 카드에서는 접두사를 떼고 보여준다
 - **yaml 형식**: `accent`, `cursor`, `background`, `foreground`, `details`, `terminal_colors.normal/bright`의 8색(black, red, green, yellow, blue, magenta, cyan, white). 색은 모두 `"#rrggbb"`
 - **`details`**: 어두운 배경은 `darker`, 밝은 배경은 `lighter`. 페이지의 다크/라이트 구분과 Orca의 `mode`가 이 값으로 정해진다
 - **가독성**: 글씨는 다 보여야 한다. 특히 `foreground`와 normal 색들이 배경 위에서 읽히는지 확인
+- **색각 테마(`cvd-`)**: 빨강/초록을 색상만으로 나누지 않는다 (빨강 → 주황·버밀리온, 초록 → 하늘색 계열, 밝기 차이도 벌린다). `tools/cvd-check.py`로 세 시야 모두에서 6색(red~cyan)끼리 최소 ΔE가 대략 다크 12 이상, 라이트 8 이상이 되게 맞춘다
+  - 체험용은 `--simulate`로 원본을 그대로 변환해 만든다 (직접 색을 고치지 않음). 원본은 알록달록한 테마로 고른다 (색이 빠지는 차이가 크게 보이게)
+  - 체험용은 `themes-meta.py`의 `BASE`에 원본을 적는다. 페이지에서 카드가 두 칸 너비가 되고 원본과 나란히 보인다
 - **창작만**: 기존 유명 테마를 베끼거나 이름을 따오지 않는다. 남의 테마 파일은 레포에 올리지 않는다
 - **설명 문구**: `themes-meta.py`에 (기분 라벨, 한 줄 설명). 공개 레포이므로 실명·개인 정보는 넣지 않는다
 

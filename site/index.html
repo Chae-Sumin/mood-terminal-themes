@@ -57,6 +57,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hex{font:12px var(--mono);color:var(--muted)}
 .pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;margin-left:auto;user-select:none}
 .pick input{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.card.pair{grid-column:span 2}
+.pair-terms{display:grid;grid-template-columns:1fr 1fr}
+.pair-terms figure{margin:0;position:relative;min-width:0}
+.pair-terms figcaption{position:absolute;top:9px;right:10px;font:500 11px var(--mono);padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff}
+@media (max-width:760px){.card.pair{grid-column:auto}.pair-terms{grid-template-columns:1fr}}
 .card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .grass-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
@@ -137,7 +142,7 @@ const TERMS = {
     note:"전체 받기를 누르면 모든 테마가 들어 있는 배열 하나로 받아져요."}
 };
 /* 데일리 페이지(_site/daily/)는 build-pages.sh가 window.MTT_DAILY = true 를 앞에 붙인 같은 파일 */
-const DAILY = window.MTT_DAILY === true;
+const DAILY = typeof window !== "undefined" && window.MTT_DAILY === true;
 const ORDER = ["iterm","wt","apple","warp","ghostty","orca"];
 const N = ["black","red","green","yellow","blue","magenta","cyan","white"];
 let themes = [], term = "iterm", downloads = null, tone = "all";
@@ -180,7 +185,7 @@ function orcaTheme(t){
   return JSON.stringify({schemaVersion:1, mode: isLight(t) ? "light" : "dark", terminal:term}, null, 2) + "\n";
 }
 function orcaPlugin(list, id, name){
-  return JSON.stringify({manifestVersion:2, id, name, version:"1.2.3",
+  return JSON.stringify({manifestVersion:2, id, name, version:"1.3.0",
     description:"기분에 맞춰 고르는 터미널 색 테마", engines:{orca:">=1.4.246"}, execution:"data",
     contributes:{terminalThemes: list.map(t => ({id:t.slug, title:t.name, path:`terminal/${t.slug}.json`}))}}, null, 2) + "\n";
 }
@@ -322,9 +327,13 @@ function render(){
   if (!themes.length) return;
   document.getElementById("tone").innerHTML = TONES.map(([k, l]) =>
     `<button type="button" data-tone="${k}" aria-pressed="${k === tone}">${l}</button>`).join("");
+  const baseOf = t => t.base && themes.find(x => x.slug === t.base);
   const card = (t, i) => `
-    <article class="card${selected.has(i) ? " sel" : ""}" id="t-${esc(t.slug)}">
-      <div class="term" style="background:${t.bg};color:${t.fg}">${sample(t)}</div>
+    <article class="card${selected.has(i) ? " sel" : ""}${baseOf(t) ? " pair" : ""}" id="t-${esc(t.slug)}">
+      ${baseOf(t) ? `<div class="pair-terms">
+        <figure><div class="term" style="background:${baseOf(t).bg};color:${baseOf(t).fg}">${sample(baseOf(t))}</div><figcaption>원본</figcaption></figure>
+        <figure><div class="term" style="background:${t.bg};color:${t.fg}">${sample(t)}</div><figcaption>${esc(t.mood.replace(" 체험", " 시야"))}</figcaption></figure>
+      </div>` : `<div class="term" style="background:${t.bg};color:${t.fg}">${sample(t)}</div>`}
       <div class="info">
         <div class="row"><span class="mood">${esc(t.mood)}</span><span class="mood tone">${isLight(t) ? "☀ 라이트" : "☾ 다크"}</span></div>
         <h3>${esc(shortName(t))}</h3>
@@ -346,8 +355,9 @@ function render(){
     ["오늘의 테마", "서울 아침 날씨와 최저·최고 기온을 보고 Claude가 매일 아침 하나씩 만들어요.", x => x.i === 0],
     [period === "all" ? "지난 날" : rangeLabel(), "최근 날짜가 먼저 나와요. 기간은 위 기록에서 바꿀 수 있어요.", x => x.i > 0]
   ] : [
-    ["기분별 테마", "매일 쓰기 좋게 가독성을 먼저 챙긴 테마예요.", x => !x.t.slug.startsWith("fun-")],
-    ["재미용 테마", "콘셉트가 먼저인 테마예요. 글씨는 다 보이지만 오래 쓰기엔 튈 수 있어요.", x => x.t.slug.startsWith("fun-")]
+    ["기분별 테마", "매일 쓰기 좋게 가독성을 먼저 챙긴 테마예요.", x => !/^(fun|cvd)-/.test(x.t.slug)],
+    ["재미용 테마", "콘셉트가 먼저인 테마예요. 글씨는 다 보이지만 오래 쓰기엔 튈 수 있어요.", x => x.t.slug.startsWith("fun-")],
+    ["색각 테마", "색약(색각 이상)을 위한 테마와 체험용 테마예요. 적색맹·녹색맹·청색맹 시뮬레이션으로 색 구분을 검사했어요.", x => x.t.slug.startsWith("cvd-")]
   ]).map(([h, p, f]) => [h, p, shown.filter(f)]).filter(g => g[2].length);
   document.getElementById("grid").innerHTML = groups.length ? groups.map(([h, p, items]) => `
     <section class="group">
