@@ -1,0 +1,25 @@
+name: Daily · Crisp Winter Sun
+accent: "#ffc857"
+cursor: "#ffd98a"
+background: "#10272f"
+foreground: "#f0ead6"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5d7d86"
+    blue: "#92c9f2"
+    cyan: "#86e0dc"
+    green: "#a8e0a2"
+    magenta: "#dbb4f0"
+    red: "#ff9d90"
+    white: "#f4f7f3"
+    yellow: "#ffd56e"
+  normal:
+    black: "#1d3a44"
+    blue: "#6fb1e0"
+    cyan: "#5cc8c4"
+    green: "#8cc98a"
+    magenta: "#c59ae0"
+    red: "#f07f72"
+    white: "#c9d3d0"
+    yellow: "#e8b94a"
