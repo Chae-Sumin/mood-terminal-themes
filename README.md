@@ -16,11 +16,13 @@
 | `tools/build-themes-json.py` | yaml → `site/themes.json` |
 | `tools/apple-terminal.swift` | `themes.json`에 macOS 터미널(.terminal) 프로필 추가 (색을 sRGB로 정확히 저장, macOS 필요) |
 | `tools/build-orca-plugin.js` | `site/index.html`의 생성 코드로 Orca 플러그인 폴더 생성 |
-| `tools/build-pages.sh` | `site/` → `_site/` (GitHub Pages용 문서 뼈대 추가). GitHub Actions가 실행한다 |
+| `tools/build-pages.sh` | `site/` → `_site/` (GitHub Pages용 문서 뼈대와 SEO 태그 추가, `sitemap.xml` 생성). GitHub Actions가 실행한다 |
+| `tools/seo.py` | 페이지별 SEO 조각: `<title>`·설명·OG·JSON-LD, 크롤러용 정적 테마 목록, sitemap. `build-pages.sh`가 호출한다 |
+| `tools/make-og.py` → `site/og.png` | 공유 미리보기 이미지(1200×630). macOS + Chrome으로 직접 실행하고 png를 커밋한다 |
 | `tools/make-preview.py` → `preview.html` | 로컬 미리보기 (`themes/`의 모든 yaml 표시, 레포에는 안 올림) |
 | `tools/cvd-check.py` | 색각 검사. 적색맹·녹색맹·청색맹 시뮬레이션에서 색끼리 차이(ΔE2000)와 대비를 출력 (`python3 tools/cvd-check.py themes/파일.yaml`). `--simulate deutan 원본.yaml`은 그 시야로 바꾼 yaml을 출력 |
 | `tools/preview-theme.sh` | 터미널에서 테마 색 출력 (`tools/preview-theme.sh themes/파일.yaml`, 트루컬러 터미널 앱에서 실행) |
-| `site/index.html`, `site/themes.json` | 공유 페이지 |
+| `site/index.html`, `site/themes.json`, `site/og.png` | 공유 페이지 |
 | `daily/YYYY-MM-DD.yaml`, `.json` | 데일리 테마 원본(yaml)과 그날 날씨·설명(json). 아래 "데일리 테마" 참고 |
 | `tools/build-daily-json.py` | `daily/` → `site/daily.json` (커밋 안 함. GitHub Actions가 만든다) |
 | `orca-plugin/mood-terminal-themes/` | Orca 플러그인. **Orca가 이 경로에서 설치했으므로 옮기거나 지우지 않는다** |
@@ -73,6 +75,16 @@
   - 기간: 주(일~토) / 월 / 전체. 기본은 이번 주. ‹ › 로 이동하고, 보고 있는 기간의 칸만 진하게 보인다. 다른 기간의 칸을 누르면 그 주/월로 바뀐다
 - 받기 버튼: Claude Artifact 안에서 열면 Claude 저장 기능(`downloads`)을, 그 밖(GitHub Pages 등)에서는 일반 브라우저 다운로드를 쓴다. 코드는 `site/index.html`의 `save()` 하나
 - `site/index.html`에는 문서 뼈대(doctype, charset)를 넣지 않는다. Pages용 뼈대는 `build-pages.sh`가 붙인다 (Claude Artifact로 올릴 때도 그대로 쓸 수 있게)
+
+### SEO
+
+- `build-pages.sh`가 `tools/seo.py`로 넣는다. `site/index.html`의 `<title>`은 Artifact용이라 Pages에서는 빼고 페이지별 title을 head에 넣는다
+  - head: title, description, canonical, OG(og:image = `og.png`), Twitter 카드, 파비콘, JSON-LD(`CollectionPage` + 테마 `ItemList`)
+  - 본문: `site/index.html`의 `<p class="note">테마를 불러오는 중…</p>` 자리를 정적 테마 목록(이름·라벨·설명)으로 바꾼다. JS가 뜨면 카드로 바뀌고, JS를 안 돌리는 크롤러·미리보기도 내용을 읽을 수 있다. **이 문구를 바꾸면 `build-pages.sh`의 치환도 같이 바꾼다**
+  - 메인과 데일리는 title·설명·canonical이 따로다 (`seo.py`의 `PAGES`)
+  - `_site/sitemap.xml`: 메인·데일리 두 주소
+- 문구(title·설명)를 바꾸려면 `seo.py`의 `PAGES`를 고친다. 대표 테마가 크게 바뀌면 `python3 tools/make-og.py`로 `site/og.png`를 다시 만든다 (`PICK` 목록)
+- `chae-sumin.github.io` 루트가 아니라 하위 경로라 `robots.txt`는 둘 수 없다 (크롤러는 도메인 루트만 읽음). 검색 등록은 Google Search Console에서 URL 접두어 속성으로 이 주소를 추가하고 `sitemap.xml`을 제출한다
 - Claude Artifact로 올릴 경우: `site/index.html` + `files: {"themes.json": "site/themes.json"}` + `capabilities: {"downloads": true}` + icon `palette`
 
 ## 데일리 테마
