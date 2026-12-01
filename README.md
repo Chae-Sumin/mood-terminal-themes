@@ -14,7 +14,7 @@
 | `tools/themes-meta.py` | 페이지에 올릴 테마 목록·순서·설명. **여기에 없는 테마는 페이지와 Orca 플러그인에 안 들어간다** |
 | `tools/build-all.sh` | 전체 빌드 (아래 결과물을 모두 다시 만듦) |
 | `tools/build-themes-json.py` | yaml → `site/themes.json` |
-| `tools/apple-terminal.swift` | `themes.json`에 macOS 터미널(.terminal) 프로필 추가 (색을 sRGB로 정확히 저장, macOS 필요) |
+| `tools/apple-terminal.swift` | 테마마다 macOS 터미널(.terminal) 프로필 파일을 따로 만든다 → `site/apple/<slug>.terminal` (데일리는 `site/daily-apple/`, 커밋 안 함). 색을 sRGB로 정확히 저장, macOS 필요 |
 | `tools/build-orca-plugin.js` | `site/index.html`의 생성 코드로 Orca 플러그인 폴더 생성 |
 | `tools/build-pages.sh` | `site/` → `_site/` (GitHub Pages용 문서 뼈대와 SEO 태그 추가, `sitemap.xml` 생성). GitHub Actions가 실행한다 |
 | `tools/seo.py` | 페이지별 SEO 조각: `<title>`·설명·OG·JSON-LD, 크롤러용 정적 테마 목록, sitemap. `build-pages.sh`가 호출한다 |
@@ -22,7 +22,7 @@
 | `tools/make-preview.py` → `preview.html` | 로컬 미리보기 (`themes/`의 모든 yaml 표시, 레포에는 안 올림) |
 | `tools/cvd-check.py` | 색각 검사. 적색맹·녹색맹·청색맹 시뮬레이션에서 색끼리 차이(ΔE2000)와 대비를 출력 (`python3 tools/cvd-check.py themes/파일.yaml`). `--simulate deutan 원본.yaml`은 그 시야로 바꾼 yaml을 출력 |
 | `tools/preview-theme.sh` | 터미널에서 테마 색 출력 (`tools/preview-theme.sh themes/파일.yaml`, 트루컬러 터미널 앱에서 실행) |
-| `site/index.html`, `site/themes.json`, `site/og.png` | 공유 페이지 |
+| `site/index.html`, `site/themes.json`, `site/og.png`, `site/apple/` | 공유 페이지. `apple/`은 macOS 터미널 파일 (받기를 누를 때만 가져옴) |
 | `daily/YYYY-MM-DD.yaml`, `.json` | 데일리 테마 원본(yaml)과 그날 날씨·설명(json). 아래 "데일리 테마" 참고 |
 | `tools/build-daily-json.py` | `daily/` → `site/daily.json` (커밋 안 함. GitHub Actions가 만든다) |
 | `orca-plugin/mood-terminal-themes/` | Orca 플러그인. **Orca가 이 경로에서 설치했으므로 옮기거나 지우지 않는다** |
@@ -85,7 +85,8 @@
   - `_site/sitemap.xml`: 메인·데일리 두 주소
 - 문구(title·설명)를 바꾸려면 `seo.py`의 `PAGES`를 고친다. 대표 테마가 크게 바뀌면 `python3 tools/make-og.py`로 `site/og.png`를 다시 만든다 (`PICK` 목록)
 - `chae-sumin.github.io` 루트가 아니라 하위 경로라 `robots.txt`는 둘 수 없다 (크롤러는 도메인 루트만 읽음). 검색 등록은 Google Search Console에서 URL 접두어 속성으로 이 주소를 추가하고 `sitemap.xml`을 제출한다
-- Claude Artifact로 올릴 경우: `site/index.html` + `files: {"themes.json": "site/themes.json"}` + `capabilities: {"downloads": true}` + icon `palette`
+- Claude Artifact로 올릴 경우: `site/index.html` + `files: {"themes.json": "site/themes.json", "apple/<slug>.terminal": ...}` (apple 파일 전부) + `capabilities: {"downloads": true}` + icon `palette`
+- **용량 규칙**: `themes.json`·`daily.json`에는 테마당 1~2KB 정도의 색·설명만 넣는다. macOS 터미널 파일은 테마당 약 110KB라 JSON에 넣지 않고 `apple/<slug>.terminal`로 따로 두며, 페이지의 `appleFile()`이 받기를 누를 때만 가져온다 (예전에는 JSON에 넣어서 테마 20개에 2.2MB, 데일리는 1년이면 40MB가 됐음)
 
 ## 데일리 테마
 
@@ -101,9 +102,10 @@
 - 위치는 "서울"로만 적는다. 더 자세한 위치는 레포에 넣지 않는다
 - `themes-meta.py`와 Orca 플러그인에는 넣지 않는다 (매일 버전이 올라가지 않게). 페이지에서만 받는다
 - 같은 날짜 파일이 이미 있으면 새로 만들지 않는다
-- 배포: `daily/`가 바뀌면 Actions(macOS 러너)가 `build-daily-json.py` → `apple-terminal.swift daily.json` → `build-pages.sh` 순서로 만든다
+- 배포: `daily/`가 바뀌면 Actions(macOS 러너)가 `build-daily-json.py` → `apple-terminal.swift daily.json daily-apple` → `build-pages.sh` 순서로 만든다 (`_site/daily/apple/`)
+- 용량: `daily.json`은 하루 약 1.6KB라 10년 치(3,650개)도 압축 전송 약 2MB. 그 이상 쌓이면 연도별로 나누는 걸 검토
   - 데일리 페이지는 같은 `site/index.html`에 `window.MTT_DAILY = true`를 붙여 `_site/daily/index.html`로 만든 것
-- 로컬 확인: `python3 tools/build-daily-json.py && (cd site && swift ../tools/apple-terminal.swift daily.json) && tools/build-pages.sh` 후 `_site/`를 로컬 서버로 연다
+- 로컬 확인: `python3 tools/build-daily-json.py && (cd site && swift ../tools/apple-terminal.swift daily.json daily-apple) && tools/build-pages.sh` 후 `_site/`를 로컬 서버로 연다
 
 ## 페이지가 만드는 형식
 
@@ -123,4 +125,5 @@
 ## 검증된 것 / 안 된 것
 
 - 검증됨: Orca 플러그인 validate 통과·설치, iTerm2/macOS 터미널 파일 `plutil -lint` 통과, macOS 터미널 색 값 복원 정확
-- 아직 안 됨: 페이지에서 실제 다운로드, 각 터미널에 실제 설치해서 적용
+- 검증됨 (2026-12-01, 페이지와 같은 코드로 만든 파일 22개): iTerm2 프리셋 가져오기와 색 값 일치, Ghostty 자체 설정 검사기(`ghostty +validate-config --config-file=<테마 파일>`) 통과, Windows Terminal 스킴 키·색 형식, macOS 터미널 파일 `plutil -lint` 통과, `apple/*.terminal`을 받아 zip에 넣는 경로
+- 아직 안 됨: 브라우저에서 실제 버튼 눌러 다운로드, Warp(로그인 전에는 테마를 안 불러와 자동 확인 불가), Windows Terminal 실제 적용(맥에 없음)

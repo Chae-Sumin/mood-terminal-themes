@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/build-daily-json.py
-      - run: cd site && swift ../tools/apple-terminal.swift daily.json
+      - run: cd site && swift ../tools/apple-terminal.swift daily.json daily-apple
       - run: tools/build-pages.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -189,10 +189,12 @@ function orcaPlugin(list, id, name){
     description:"기분에 맞춰 고르는 터미널 색 테마", engines:{orca:">=1.4.246"}, execution:"data",
     contributes:{terminalThemes: list.map(t => ({id:t.slug, title:t.name, path:`terminal/${t.slug}.json`}))}}, null, 2) + "\n";
 }
+/* macOS 터미널 파일은 테마당 약 110KB라 JSON에 넣지 않고 빌드 때 따로 만든 apple/<slug>.terminal을 받을 때만 가져온다 */
+const appleFile = t => fetch(`apple/${encodeURIComponent(t.slug)}.terminal`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
 function addTo(zip, kind, t){
   if (kind === "warp")    zip.file(`${fileBase(t)}.yaml`, t.warp);
   if (kind === "iterm")   zip.file(`${t.name.replace("Mood · ","")}.itermcolors`, iterm(t));
-  if (kind === "apple")   zip.file(`${t.name.replace("Mood · ","")}.terminal`, t.appleTerminal);
+  if (kind === "apple")   zip.file(`${t.name.replace("Mood · ","")}.terminal`, appleFile(t));
   if (kind === "ghostty") zip.file(fileBase(t), ghostty(t));
 }
 
@@ -223,7 +225,9 @@ async function one(t){
     dir.file("orca-plugin.json", orcaPlugin([t], `mood-${fileBase(t)}`, t.name));
     dir.file(`terminal/${t.slug}.json`, orcaTheme(t));
   } else addTo(zip, term, t);
-  save(`${fileBase(t)}-${term}.zip`, await zip.generateAsync({type:"blob"}));
+  const blob = await zip.generateAsync({type:"blob"}).catch(() => null);
+  if (!blob) return toast("파일을 만들지 못했어요. 잠시 후 다시 눌러 주세요.");
+  save(`${fileBase(t)}-${term}.zip`, blob);
 }
 /* 여러 개를 한 파일로: 전체 받기와 선택 받기가 같이 쓴다 */
 async function pack(list, tag){
@@ -235,7 +239,9 @@ async function pack(list, tag){
     dir.file("orca-plugin.json", orcaPlugin(list, PACK.id, PACK.name));
     list.forEach(t => dir.file(`terminal/${t.slug}.json`, orcaTheme(t)));
   } else list.forEach(t => addTo(zip, term, t));
-  save(`${PACK.file}${tag}-${term}.zip`, await zip.generateAsync({type:"blob"}));
+  const blob = await zip.generateAsync({type:"blob"}).catch(() => null);
+  if (!blob) return toast("파일을 만들지 못했어요. 잠시 후 다시 눌러 주세요.");
+  save(`${PACK.file}${tag}-${term}.zip`, blob);
 }
 const all = () => pack(themes, "");
 const picked = () => [...selected].sort((a, b) => a - b).map(i => themes[i]);

@@ -10,3 +10,4 @@ CLAUDE.local.md
 __pycache__/
 # 데일리 테마 목록 (GitHub Actions가 daily/에서 만듦)
 site/daily.json
+site/daily-apple/

@@ -8,6 +8,8 @@ set -e; cd "$(dirname "$0")/.."
 rm -rf _site && mkdir -p _site/daily
 cp site/themes.json _site/
 cp site/og.png _site/
+cp -R site/apple _site/apple   # macOS 터미널 파일 (받을 때만 가져옴)
+[ -d site/daily-apple ] && cp -R site/daily-apple _site/daily/apple || mkdir -p _site/daily/apple
 [ -f site/daily.json ] && cp site/daily.json _site/daily/ || echo '[]' > _site/daily/daily.json
 python3 tools/seo.py sitemap > _site/sitemap.xml
 
