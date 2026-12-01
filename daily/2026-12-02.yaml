@@ -1,0 +1,25 @@
+name: Daily · Pewter Overcast
+accent: "#9cc9ee"
+cursor: "#c8e2f7"
+background: "#34383d"
+foreground: "#dfe5ea"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6e757d"
+    blue: "#a9cbf6"
+    cyan: "#9de3e3"
+    green: "#b9e4ae"
+    magenta: "#dcbcf3"
+    red: "#ffaaa3"
+    white: "#f4f7fa"
+    yellow: "#f4d994"
+  normal:
+    black: "#23262a"
+    blue: "#8eb6ec"
+    cyan: "#7ccfd0"
+    green: "#9fcf94"
+    magenta: "#c9a2e6"
+    red: "#f08c86"
+    white: "#cfd5da"
+    yellow: "#e3c47e"
