@@ -1,0 +1,25 @@
+name: Daily · Indigo Rainfall
+accent: "#7fd3ea"
+cursor: "#b4e8f5"
+background: "#1c2140"
+foreground: "#dbe4f5"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6670a0"
+    blue: "#a3c3ff"
+    cyan: "#94e3f2"
+    green: "#a0e8bd"
+    magenta: "#d9b8ff"
+    red: "#ffa3ad"
+    white: "#f2f6ff"
+    yellow: "#fbdc8e"
+  normal:
+    black: "#2c3358"
+    blue: "#7da6f0"
+    cyan: "#6cc8dc"
+    green: "#7fcfa0"
+    magenta: "#be98ea"
+    red: "#e8828f"
+    white: "#c3cde3"
+    yellow: "#e0c06e"
