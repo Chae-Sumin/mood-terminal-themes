@@ -85,6 +85,8 @@
   - `_site/sitemap.xml`: 메인·데일리 두 주소
 - 문구(title·설명)를 바꾸려면 `seo.py`의 `PAGES`를 고친다. 대표 테마가 크게 바뀌면 `python3 tools/make-og.py`로 `site/og.png`를 다시 만든다 (`PICK` 목록)
 - `chae-sumin.github.io` 루트가 아니라 하위 경로라 `robots.txt`는 둘 수 없다 (크롤러는 도메인 루트만 읽음). 검색 등록은 Google Search Console에서 URL 접두어 속성으로 이 주소를 추가하고 `sitemap.xml`을 제출한다
+- 검색 등록: Google Search Console(URL 접두어 속성)과 네이버 서치어드바이저에 등록했다. 소유 확인 태그는 `seo.py`의 `VERIFY`에 있고 두 페이지 head에 들어간다. **지우면 소유 확인이 풀린다**. 사이트맵 주소: `https://chae-sumin.github.io/mood-terminal-themes/sitemap.xml`
+- 레포 토픽(GitHub 검색용): terminal-theme, color-scheme, iterm2, ghostty, warp, windows-terminal, macos-terminal, colorblind, accessibility
 - Claude Artifact로 올릴 경우: `site/index.html` + `files: {"themes.json": "site/themes.json", "apple/<slug>.terminal": ...}` (apple 파일 전부) + `capabilities: {"downloads": true}` + icon `palette`
 - **용량 규칙**: `themes.json`·`daily.json`에는 테마당 1~2KB 정도의 색·설명만 넣는다. macOS 터미널 파일은 테마당 약 110KB라 JSON에 넣지 않고 `apple/<slug>.terminal`로 따로 두며, 페이지의 `appleFile()`이 받기를 누를 때만 가져온다 (예전에는 JSON에 넣어서 테마 20개에 2.2MB, 데일리는 1년이면 40MB가 됐음)
 

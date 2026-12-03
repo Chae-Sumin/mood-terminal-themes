@@ -10,6 +10,9 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://chae-sumin.github.io/mood-terminal-themes/"
+# 검색엔진 소유 확인 태그 (Google Search Console, 네이버 서치어드바이저). 공개돼도 괜찮은 값
+VERIFY = {"google-site-verification": "d_8ZYxy254nMg2P2VQ51lD6uTjECMtq7XXo2iS95rwc",
+          "naver-site-verification": "39b926c6e10f32490b76ef98511572fe202b35f3"}
 TERMS = "iTerm2 · Windows Terminal · macOS 터미널 · Warp · Ghostty · Orca"
 
 PAGES = {
@@ -61,6 +64,7 @@ def head(kind):
         f'<meta name="description" content="{e(p["desc"])}">',
         f'<link rel="canonical" href="{p["url"]}">',
         '<meta name="robots" content="index,follow">',
+        *(f'<meta name="{k}" content="{v}">' for k, v in VERIFY.items()),
         '<meta name="theme-color" content="#14171c">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="기분 터미널 테마">',
