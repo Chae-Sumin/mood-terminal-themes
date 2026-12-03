@@ -102,6 +102,7 @@
 - 위치는 "서울"로만 적는다. 더 자세한 위치는 레포에 넣지 않는다
 - `themes-meta.py`와 Orca 플러그인에는 넣지 않는다 (매일 버전이 올라가지 않게). 페이지에서만 받는다
 - 같은 날짜 파일이 이미 있으면 새로 만들지 않는다
+- **커밋 메시지**: 데일리 커밋 맨 끝(attribution 줄 앞)에 `Co-Authored-By: Chae-Sumin <cotnmin@gmail.com>` 줄을 넣어 소유자 이름을 남긴다. 이 레포 기존 커밋 작성자와 같은 값이다. 그 외 실명·회사 정보는 넣지 않는다
 - 배포: `daily/`가 바뀌면 Actions(macOS 러너)가 `build-daily-json.py` → `apple-terminal.swift daily.json daily-apple` → `build-pages.sh` 순서로 만든다 (`_site/daily/apple/`)
 - 용량: `daily.json`은 하루 약 1.6KB라 10년 치(3,650개)도 압축 전송 약 2MB. 그 이상 쌓이면 연도별로 나누는 걸 검토
   - 데일리 페이지는 같은 `site/index.html`에 `window.MTT_DAILY = true`를 붙여 `_site/daily/index.html`로 만든 것
