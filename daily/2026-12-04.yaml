@@ -1,0 +1,25 @@
+name: Daily · Frostglass Noon
+accent: "#b05f00"
+cursor: "#d2740a"
+background: "#eaf2f6"
+foreground: "#14293a"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#6b7c8a"
+    blue: "#3b7fd0"
+    cyan: "#1f93a0"
+    green: "#4a9a3c"
+    magenta: "#a85cbd"
+    red: "#d0553f"
+    white: "#ffffff"
+    yellow: "#b87a00"
+  normal:
+    black: "#3a4a58"
+    blue: "#215fa8"
+    cyan: "#0b7480"
+    green: "#3a7a2f"
+    magenta: "#8a3f9c"
+    red: "#b3402e"
+    white: "#ffffff"
+    yellow: "#8a5a00"
