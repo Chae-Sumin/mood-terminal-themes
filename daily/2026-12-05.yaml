@@ -1,0 +1,25 @@
+name: Daily · Rain Lantern Green
+accent: "#e6c85a"
+cursor: "#fbe283"
+background: "#13302b"
+foreground: "#d9e8df"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5d7d74"
+    blue: "#a2d0f6"
+    cyan: "#8beae0"
+    green: "#a0ecb4"
+    magenta: "#e2bff2"
+    red: "#ffaca2"
+    white: "#f2fbf6"
+    yellow: "#fbe283"
+  normal:
+    black: "#0c1f1c"
+    blue: "#7fb6e6"
+    cyan: "#5fd0c8"
+    green: "#7fd49a"
+    magenta: "#c9a0dc"
+    red: "#ef8f86"
+    white: "#c3d3ca"
+    yellow: "#e6c85a"
