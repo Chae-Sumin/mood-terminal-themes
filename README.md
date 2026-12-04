@@ -4,7 +4,7 @@
 
 **페이지:** https://chae-sumin.github.io/mood-terminal-themes/
 
-**라이선스:** MIT (`LICENSE`). 테마 색과 코드 모두 출처만 남기면 자유롭게 쓸 수 있다. 페이지가 불러오는 JSZip(MIT)과 폰트(IBM Plex Sans KR, JetBrains Mono, OFL)는 CDN에서 불러오며 레포에 포함하지 않는다
+**라이선스:** MIT (`LICENSE`). 테마 색과 코드 모두 출처만 남기면 자유롭게 쓸 수 있다. 페이지가 불러오는 JSZip(MIT)과 폰트(IBM Plex Sans KR, JetBrains Mono, OFL)는 CDN에서 불러오며 레포에 포함하지 않는다. 데일리 날씨 자료는 기상청 단기예보(공공데이터포털, 공공누리 제1유형)와 Open-Meteo(CC BY 4.0)
 
 ## 폴더 구조
 
@@ -17,6 +17,7 @@
 | `tools/apple-terminal.swift` | 테마마다 macOS 터미널(.terminal) 프로필 파일을 따로 만든다 → `site/apple/<slug>.terminal` (데일리는 `site/daily-apple/`, 커밋 안 함). 색을 sRGB로 정확히 저장, macOS 필요 |
 | `tools/build-orca-plugin.js` | `site/index.html`의 생성 코드로 Orca 플러그인 폴더 생성 |
 | `tools/build-pages.sh` | `site/` → `_site/` (GitHub Pages용 문서 뼈대와 SEO 태그 추가, `sitemap.xml` 생성). GitHub Actions가 실행한다 |
+| `tools/weather.py` | 데일리용 오늘 날씨 (기상청 → Open-Meteo 예비, 재시도). 클라우드 예약 작업이 쓴다 |
 | `tools/seo.py` | 페이지별 SEO 조각: `<title>`·설명·OG·JSON-LD, 크롤러용 정적 테마 목록, sitemap. `build-pages.sh`가 호출한다 |
 | `tools/make-og.py` → `site/og.png` | 공유 미리보기 이미지(1200×630). macOS + Chrome으로 직접 실행하고 png를 커밋한다 |
 | `tools/make-preview.py` → `preview.html` | 로컬 미리보기 (`themes/`의 모든 yaml 표시, 레포에는 안 올림) |
@@ -96,7 +97,14 @@
 
 - 파일: `daily/YYYY-MM-DD.yaml` (테마, 위 yaml 형식과 같음) + `daily/YYYY-MM-DD.json` (날씨·설명)
   - yaml `name`: `Daily · 영어 이름`
-  - json: `{"date", "weather"(한국어 한두 단어), "tmin", "tmax", "rain_prob", "wind_kmh", "desc"(한국어 한두 문장)}`
+  - json: `{"date", "weather"(한국어 한두 단어), "tmin", "tmax", "rain_prob", "wind_kmh", "source"("kma"|"open-meteo"), "desc"(한국어 한두 문장)}`
+- 날씨: `tools/weather.py`가 가져와 한 가지 형식의 JSON으로 출력한다
+  - 순서: 기상청 단기예보(공공데이터포털, 키 필요) → 실패하면 Open-Meteo → 둘 다 실패하면 쉬었다 다시 (최대 4번, 약 8분)
+  - Open-Meteo 무료 한도는 IP 단위라, 클라우드처럼 IP를 여럿이 함께 쓰면 남의 요청 때문에 막힌다 (2026-12-04 실패 원인). 기상청은 키 단위 한도라 그런 일이 없다
+  - 키: 클라우드 환경 변수 `KMA_API_KEY`(일반 인증키, Decoding)와 `KMA_API_EP`. 기상청 키는 주소의 `serviceKey=`로 보내야 해서 네트워크 시크릿(헤더 전용)이 아닌 환경 변수에 둔다. **키는 레포·커밋·출력에 남기지 않는다**
+  - 클라우드 허용 도메인: `apis.data.go.kr`, `api.open-meteo.com`
+  - 위치(격자·좌표)는 예약 작업 프롬프트에서만 넘긴다. 레포에는 넣지 않는다
+  - 출처 표시: 기상청 자료는 공공누리 제1유형(출처 표시), Open-Meteo는 CC BY 4.0이라 데일리 페이지 소개 문구에 둘 다 적어 둔다
 - 날씨와 기온을 색으로 옮긴다. 맑음/흐림/비/눈, 덥고 추움, 바람 등이 색조·강조색·대비에 드러나게
 - **기본은 다크 테마**(`details: darker`). 라이트 테마를 잘 안 쓰므로, 맑은 날도 어두운 배경 위의 따뜻하고 밝은 강조색·글자색으로 표현한다
   - 라이트는 정말 화창한 날(구름 거의 없는 맑음)에만 쓴다
