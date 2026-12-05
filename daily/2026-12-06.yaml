@@ -1,0 +1,25 @@
+name: Daily · Drizzle Umber
+accent: "#8fb8f0"
+cursor: "#a9c8f5"
+background: "#2b2622"
+foreground: "#e4dccf"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6d645c"
+    blue: "#a3c4ee"
+    cyan: "#8ad8d0"
+    green: "#b6d99c"
+    magenta: "#dcb2e0"
+    red: "#f2a094"
+    white: "#f6f0e6"
+    yellow: "#f0d08e"
+  normal:
+    black: "#3a332e"
+    blue: "#7ea6dc"
+    cyan: "#68bfb7"
+    green: "#98bf7e"
+    magenta: "#c595c9"
+    red: "#e07f72"
+    white: "#cfc6b8"
+    yellow: "#d9b36a"
