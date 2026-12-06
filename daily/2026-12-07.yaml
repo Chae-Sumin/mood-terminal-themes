@@ -1,0 +1,25 @@
+name: Daily · Plum Rain Window
+accent: "#f4a7b9"
+cursor: "#ffc4d0"
+background: "#2a1d30"
+foreground: "#eadff0"
+details: darker
+terminal_colors:
+  bright:
+    black: "#806c8c"
+    blue: "#9fbcf5"
+    cyan: "#86dccf"
+    green: "#b4e08f"
+    magenta: "#e4a6f0"
+    red: "#ff9a9a"
+    white: "#faf4fc"
+    yellow: "#f7d98a"
+  normal:
+    black: "#3b2a43"
+    blue: "#86a6e8"
+    cyan: "#62c4b8"
+    green: "#92c976"
+    magenta: "#c996d8"
+    red: "#ee8080"
+    white: "#cdbfd6"
+    yellow: "#e5bf6a"
