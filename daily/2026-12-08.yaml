@@ -1,0 +1,25 @@
+name: Daily · Umbrella Marigold
+accent: "#ffb067"
+cursor: "#ffc98f"
+background: "#222f3e"
+foreground: "#dde6ee"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6b7f95"
+    blue: "#a2ccff"
+    cyan: "#94eaf0"
+    green: "#aef0bd"
+    magenta: "#e2c0fa"
+    red: "#ffaa9e"
+    white: "#f4f8fb"
+    yellow: "#ffd08a"
+  normal:
+    black: "#2e3d4f"
+    blue: "#7fb2ee"
+    cyan: "#6fcfd6"
+    green: "#8fd0a0"
+    magenta: "#c9a2e8"
+    red: "#f08a7e"
+    white: "#c5d0da"
+    yellow: "#f0b868"
