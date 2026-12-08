@@ -1,0 +1,25 @@
+name: Daily · Sleet Moss
+accent: "#8fe0d8"
+cursor: "#b8f0e8"
+background: "#232820"
+foreground: "#dfe8e4"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5c6556"
+    blue: "#a4c8f5"
+    cyan: "#94eadf"
+    green: "#b8e598"
+    magenta: "#e0bff0"
+    red: "#ffa89a"
+    white: "#f2f7f4"
+    yellow: "#f5d98a"
+  normal:
+    black: "#3a4034"
+    blue: "#7fb0e8"
+    cyan: "#6cd0c4"
+    green: "#9ccf7a"
+    magenta: "#c9a0e0"
+    red: "#f08a7c"
+    white: "#c9d2cc"
+    yellow: "#e0c068"
