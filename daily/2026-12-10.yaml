@@ -1,0 +1,25 @@
+name: Daily · Cold Rain Petrol
+accent: "#c3b5f5"
+cursor: "#f0e6ff"
+background: "#0f2d36"
+foreground: "#dcebee"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5a7a85"
+    blue: "#93c4ff"
+    cyan: "#80e3e8"
+    green: "#a0e8b8"
+    magenta: "#dcb8f5"
+    red: "#ff9d8c"
+    white: "#f2fafb"
+    yellow: "#f7dc8f"
+  normal:
+    black: "#1d4350"
+    blue: "#6fa8e8"
+    cyan: "#58c8d0"
+    green: "#7fcf9a"
+    magenta: "#c39be0"
+    red: "#e8806f"
+    white: "#c4d4d8"
+    yellow: "#e5c46e"
