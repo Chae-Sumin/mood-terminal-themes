@@ -1,0 +1,25 @@
+name: Daily · Winter Sun Indigo
+accent: "#ffc857"
+cursor: "#ffd978"
+background: "#161938"
+foreground: "#eae6d8"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5a6094"
+    blue: "#a4c0ff"
+    cyan: "#98e8f0"
+    green: "#a2e8bf"
+    magenta: "#e0b8ff"
+    red: "#ff9ea6"
+    white: "#f6f3ea"
+    yellow: "#ffd978"
+  normal:
+    black: "#2c3058"
+    blue: "#7fa4f5"
+    cyan: "#6fd3e0"
+    green: "#7fd0a0"
+    magenta: "#c99af0"
+    red: "#f0808a"
+    white: "#cfcde0"
+    yellow: "#f2c14e"
