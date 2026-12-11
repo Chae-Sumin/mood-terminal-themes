@@ -1,0 +1,25 @@
+name: Daily · Frostbite Garnet
+accent: "#8fe4f0"
+cursor: "#c8f3f8"
+background: "#2a171d"
+foreground: "#e8eef2"
+details: darker
+terminal_colors:
+  bright:
+    black: "#7a6870"
+    blue: "#a2cbf8"
+    cyan: "#9ae6ec"
+    green: "#b3e5a2"
+    magenta: "#ecb6f2"
+    red: "#ff9d8f"
+    white: "#f7f3f5"
+    yellow: "#ffdc90"
+  normal:
+    black: "#3a2a30"
+    blue: "#7fb4ee"
+    cyan: "#6fd0d8"
+    green: "#98d08a"
+    magenta: "#d79be0"
+    red: "#f08577"
+    white: "#d6cfd2"
+    yellow: "#f0c26e"
