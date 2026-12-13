@@ -1,0 +1,25 @@
+name: Daily · Cloud Khaki Breeze
+accent: "#9cc3e6"
+cursor: "#c4def2"
+background: "#2c2a22"
+foreground: "#e4dfd0"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6b685a"
+    blue: "#9cc3e6"
+    cyan: "#8ad6cd"
+    green: "#b4dc98"
+    magenta: "#d7b0e6"
+    red: "#f2998c"
+    white: "#f4f0e4"
+    yellow: "#f0d08a"
+  normal:
+    black: "#3a382f"
+    blue: "#7aa8d6"
+    cyan: "#68bdb4"
+    green: "#98c27a"
+    magenta: "#bf93d0"
+    red: "#e07a6c"
+    white: "#cfc9b8"
+    yellow: "#d9b565"
