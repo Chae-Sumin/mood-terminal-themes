@@ -1,0 +1,25 @@
+name: Fun · Red-Eye Flight
+accent: "#ff9e5e"
+cursor: "#ffd27a"
+background: "#0e1322"
+foreground: "#d8deee"
+details: darker
+terminal_colors:
+  bright:
+    black: "#4c5578"
+    blue: "#a8c2ff"
+    cyan: "#a6e8ff"
+    green: "#8af0c2"
+    magenta: "#dcc2ff"
+    red: "#ff8a95"
+    white: "#ffffff"
+    yellow: "#ffe3a3"
+  normal:
+    black: "#2a3150"
+    blue: "#7aa2ff"
+    cyan: "#6fd6ff"
+    green: "#4fe0a0"
+    magenta: "#c79bff"
+    red: "#ff5c6c"
+    white: "#c3c9dc"
+    yellow: "#ffcf6e"

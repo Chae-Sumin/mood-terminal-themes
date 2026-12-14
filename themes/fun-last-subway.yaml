@@ -1,0 +1,25 @@
+name: Fun · Last Subway
+accent: "#3cb44a"
+cursor: "#f5a200"
+background: "#12151b"
+foreground: "#dfe3ea"
+details: darker
+terminal_colors:
+  bright:
+    black: "#555960"
+    blue: "#80acf5"
+    cyan: "#78d0db"
+    green: "#80ce89"
+    magenta: "#c59dd2"
+    red: "#f08780"
+    white: "#ffffff"
+    yellow: "#f8c359"
+  normal:
+    black: "#2b3038"
+    blue: "#3c7ff0"
+    cyan: "#2fb6c8"
+    green: "#3cb44a"
+    magenta: "#a668ba"
+    red: "#e8463c"
+    white: "#c5cad3"
+    yellow: "#f5a200"

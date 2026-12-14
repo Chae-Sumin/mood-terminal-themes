@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "mood-terminal-themes",
   "name": "기분 터미널 테마",
-  "version": "1.3.0",
+  "version": "1.5.2",
   "description": "기분에 맞춰 고르는 터미널 색 테마",
   "engines": {
     "orca": ">=1.4.246"
@@ -51,6 +51,16 @@
         "path": "terminal/mood-calm-morning-tea.json"
       },
       {
+        "id": "mood-anxious-soft-mist",
+        "title": "Mood · Soft Mist",
+        "path": "terminal/mood-anxious-soft-mist.json"
+      },
+      {
+        "id": "mood-nostalgic-old-photograph",
+        "title": "Mood · Old Photograph",
+        "path": "terminal/mood-nostalgic-old-photograph.json"
+      },
+      {
         "id": "fun-midnight-ramen",
         "title": "Fun · Midnight Ramen",
         "path": "terminal/fun-midnight-ramen.json"
@@ -84,6 +94,51 @@
         "id": "fun-jeju-tangerine",
         "title": "Fun · Jeju Tangerine",
         "path": "terminal/fun-jeju-tangerine.json"
+      },
+      {
+        "id": "fun-departure-hall",
+        "title": "Fun · Departure Hall",
+        "path": "terminal/fun-departure-hall.json"
+      },
+      {
+        "id": "fun-red-eye-flight",
+        "title": "Fun · Red-Eye Flight",
+        "path": "terminal/fun-red-eye-flight.json"
+      },
+      {
+        "id": "fun-last-subway",
+        "title": "Fun · Last Subway",
+        "path": "terminal/fun-last-subway.json"
+      },
+      {
+        "id": "fun-aurora-camp",
+        "title": "Fun · Aurora Camp",
+        "path": "terminal/fun-aurora-camp.json"
+      },
+      {
+        "id": "fun-snowy-morning",
+        "title": "Fun · Snowy Morning",
+        "path": "terminal/fun-snowy-morning.json"
+      },
+      {
+        "id": "fun-reading-room",
+        "title": "Fun · Reading Room",
+        "path": "terminal/fun-reading-room.json"
+      },
+      {
+        "id": "fun-coin-op-arcade",
+        "title": "Fun · Coin-Op Arcade",
+        "path": "terminal/fun-coin-op-arcade.json"
+      },
+      {
+        "id": "fun-charcoal-sketch",
+        "title": "Fun · Charcoal Sketch",
+        "path": "terminal/fun-charcoal-sketch.json"
+      },
+      {
+        "id": "fun-red-thread",
+        "title": "Fun · Red Thread",
+        "path": "terminal/fun-red-thread.json"
       },
       {
         "id": "fun-error-404",

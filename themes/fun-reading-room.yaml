@@ -1,0 +1,25 @@
+name: Fun · Reading Room
+accent: "#a33a2a"
+cursor: "#2f4f7a"
+background: "#f3ead6"
+foreground: "#3a3530"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#898683"
+    blue: "#5d7697"
+    cyan: "#5a8b8b"
+    green: "#748c59"
+    magenta: "#976886"
+    red: "#bb5f50"
+    white: "#ffffff"
+    yellow: "#9c8242"
+  normal:
+    black: "#3a3530"
+    blue: "#2f4f7a"
+    cyan: "#2c6a6a"
+    green: "#4d6b2a"
+    magenta: "#7a3e64"
+    red: "#a8321f"
+    white: "#cfc4ab"
+    yellow: "#85620f"

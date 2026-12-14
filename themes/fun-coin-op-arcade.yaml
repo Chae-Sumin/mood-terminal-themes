@@ -1,0 +1,25 @@
+name: Fun · Coin-Op Arcade
+accent: "#fcd800"
+cursor: "#ff3c3c"
+background: "#0a0a12"
+foreground: "#f0f0f0"
+details: darker
+terminal_colors:
+  bright:
+    black: "#61616b"
+    blue: "#8baaff"
+    cyan: "#6eebeb"
+    green: "#7ee67e"
+    magenta: "#ff92e0"
+    red: "#ff8080"
+    white: "#ffffff"
+    yellow: "#fde659"
+  normal:
+    black: "#3a3a46"
+    blue: "#4c7cff"
+    cyan: "#20e0e0"
+    green: "#38d838"
+    magenta: "#ff58d0"
+    red: "#ff3c3c"
+    white: "#d0d0d0"
+    yellow: "#fcd800"

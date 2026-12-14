@@ -1,0 +1,25 @@
+name: Fun · Charcoal Sketch
+accent: "#ffffff"
+cursor: "#ffffff"
+background: "#161616"
+foreground: "#e6e6e6"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5c5c5c"
+    blue: "#ababab"
+    cyan: "#d8d8d8"
+    green: "#d0d0d0"
+    magenta: "#c6c6c6"
+    red: "#bcbcbc"
+    white: "#ffffff"
+    yellow: "#e4e4e4"
+  normal:
+    black: "#333333"
+    blue: "#8e8e8e"
+    cyan: "#c4c4c4"
+    green: "#b8b8b8"
+    magenta: "#acacac"
+    red: "#a0a0a0"
+    white: "#dcdcdc"
+    yellow: "#d0d0d0"

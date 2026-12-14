@@ -1,0 +1,25 @@
+name: Mood · Old Photograph
+accent: "#d9a35c"
+cursor: "#e8c48a"
+background: "#221b14"
+foreground: "#eadcc4"
+details: darker
+terminal_colors:
+  bright:
+    black: "#645b51"
+    blue: "#b6c5d1"
+    cyan: "#b6cfc6"
+    green: "#c7cfa9"
+    magenta: "#d9bbc3"
+    red: "#e6ad9e"
+    white: "#ffffff"
+    yellow: "#ebd5a1"
+  normal:
+    black: "#3d3226"
+    blue: "#8fa6b8"
+    cyan: "#8fb5a8"
+    green: "#a9b57a"
+    magenta: "#c497a2"
+    red: "#d9816a"
+    white: "#cbbca2"
+    yellow: "#e0bf6e"

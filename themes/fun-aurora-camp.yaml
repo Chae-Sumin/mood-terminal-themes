@@ -1,0 +1,25 @@
+name: Fun · Aurora Camp
+accent: "#5cf2a6"
+cursor: "#ff9a4a"
+background: "#0b1320"
+foreground: "#dbe8e4"
+details: darker
+terminal_colors:
+  bright:
+    black: "#50596e"
+    blue: "#a1c6ff"
+    cyan: "#97ebef"
+    green: "#95f7c5"
+    magenta: "#d9b4ff"
+    red: "#ff9f92"
+    white: "#ffffff"
+    yellow: "#ffdb98"
+  normal:
+    black: "#24304a"
+    blue: "#6fa8ff"
+    cyan: "#5fe0e6"
+    green: "#5cf2a6"
+    magenta: "#c58cff"
+    red: "#ff6b57"
+    white: "#c2d0d6"
+    yellow: "#ffc861"

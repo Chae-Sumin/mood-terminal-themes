@@ -1,0 +1,25 @@
+name: Fun · Departure Hall
+accent: "#b86e00"
+cursor: "#0057b8"
+background: "#f3f5f7"
+foreground: "#16202c"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#6a7584"
+    blue: "#2f7ad6"
+    cyan: "#0f8a9c"
+    green: "#1f8f5c"
+    magenta: "#a8509a"
+    red: "#d93a4e"
+    white: "#ffffff"
+    yellow: "#a87c00"
+  normal:
+    black: "#16202c"
+    blue: "#0057b8"
+    cyan: "#00707f"
+    green: "#0a7547"
+    magenta: "#8a2f7e"
+    red: "#c0102c"
+    white: "#c9d0d8"
+    yellow: "#8a6400"

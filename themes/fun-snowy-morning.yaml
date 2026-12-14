@@ -1,0 +1,25 @@
+name: Fun · Snowy Morning
+accent: "#b8282f"
+cursor: "#2e6b3a"
+background: "#eef4fa"
+foreground: "#1b2838"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#767e88"
+    blue: "#5981b0"
+    cyan: "#5092a0"
+    green: "#5c8c65"
+    magenta: "#b25d80"
+    red: "#c8575d"
+    white: "#ffffff"
+    yellow: "#a48838"
+  normal:
+    black: "#1b2838"
+    blue: "#2a5d9a"
+    cyan: "#1f7385"
+    green: "#2e6b3a"
+    magenta: "#9c2f5c"
+    red: "#b8282f"
+    white: "#c9d4e0"
+    yellow: "#8a6600"

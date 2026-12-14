@@ -185,7 +185,7 @@ function orcaTheme(t){
   return JSON.stringify({schemaVersion:1, mode: isLight(t) ? "light" : "dark", terminal:term}, null, 2) + "\n";
 }
 function orcaPlugin(list, id, name){
-  return JSON.stringify({manifestVersion:2, id, name, version:"1.3.0",
+  return JSON.stringify({manifestVersion:2, id, name, version:"1.5.2",
     description:"기분에 맞춰 고르는 터미널 색 테마", engines:{orca:">=1.4.246"}, execution:"data",
     contributes:{terminalThemes: list.map(t => ({id:t.slug, title:t.name, path:`terminal/${t.slug}.json`}))}}, null, 2) + "\n";
 }
@@ -264,16 +264,16 @@ function updateSel(){
   b.disabled = !n; b.textContent = n ? `선택한 ${n}개 받기` : "선택한 테마 받기";
   document.getElementById("selClear").hidden = !n;
 }
-/* ---------- 데일리: 기간(주/월/전체)과 잔디 기록 ---------- */
+/* ---------- 데일리: 기간(7일/월/전체)과 잔디 기록 ---------- */
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const day0 = s => new Date(s + "T00:00");
 const TODAY = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
-let period = "week", anchor = new Date(TODAY);   // anchor가 들어 있는 주(일~토) 또는 달을 보여줌
-const PERIODS = [["week","주"],["month","월"],["all","전체"]];
+let period = "week", anchor = new Date(TODAY);   // 주: anchor까지 7일(오늘 기준이면 최근 7일), 월: anchor가 들어 있는 달
+const PERIODS = [["week","7일"],["month","월"],["all","전체"]];
 function range(){
   if (period === "all") return null;
   let a, b;
-  if (period === "week") { a = new Date(anchor); a.setDate(a.getDate() - a.getDay()); b = new Date(a); b.setDate(a.getDate() + 6); }
+  if (period === "week") { b = new Date(anchor); a = new Date(b); a.setDate(b.getDate() - 6); }
   else { a = new Date(anchor.getFullYear(), anchor.getMonth(), 1); b = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0); }
   return [ymd(a), ymd(b)];
 }
@@ -282,13 +282,16 @@ function rangeLabel(){
   const r = range(); if (!r) return "전체 기간";
   const [a, b] = r.map(day0);
   if (period === "month") return `${a.getFullYear()}년 ${a.getMonth() + 1}월`;
+  if (+b === +TODAY) return "최근 7일";
   return `${a.getMonth() + 1}월 ${a.getDate()}일 ~ ${b.getMonth() + 1}월 ${b.getDate()}일`;
 }
+/* 7일 칸은 오늘에서 7일씩 끊는다. 날짜 d가 들어 있는 칸의 끝 날짜 (월 보기면 그날) */
+const weekOf = s => { const d = day0(s); if (period !== "week") return d; const e = new Date(TODAY); e.setDate(e.getDate() - 7 * Math.floor((TODAY - d) / 864e5 / 7)); return e; };
 function shift(dir){
   if (period === "week") anchor.setDate(anchor.getDate() + 7 * dir);
   else anchor = new Date(anchor.getFullYear(), anchor.getMonth() + dir, 1);
 }
-/* 깃허브 잔디처럼 날짜 칸. 칸 하나를 배경색/강조색 반반으로 칠하고, 보고 있는 주/월은 진하게 */
+/* 깃허브 잔디처럼 날짜 칸. 칸 하나를 배경색/강조색 반반으로 칠하고, 보고 있는 7일/월은 진하게 */
 function grass(){
   const el = document.getElementById("grass"); el.hidden = false;
   const byDate = new Map(themes.map((t, i) => [t.date, i]));
@@ -404,7 +407,7 @@ document.getElementById("grass").addEventListener("click", e => {
   if (b.dataset.nav) { shift(+b.dataset.nav); return render(); }
   const i = b.dataset.go; if (i == null) return;
   const t = themes[+i];
-  if (tone !== "all" || !inRange(t)) { tone = "all"; anchor = day0(t.date); render(); }   // 다른 주/월이면 그 기간으로 이동
+  if (tone !== "all" || !inRange(t)) { tone = "all"; anchor = weekOf(t.date); render(); }   // 다른 7일/월이면 그 기간으로 이동
   const c = document.getElementById("t-" + t.slug);
   c?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center"});
 });

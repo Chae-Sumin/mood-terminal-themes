@@ -1,0 +1,25 @@
+name: Mood · Soft Mist
+accent: "#b9a6e8"
+cursor: "#cfc2f2"
+background: "#1d1b26"
+foreground: "#e2dcec"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5d5969"
+    blue: "#bfceef"
+    cyan: "#bce0e3"
+    green: "#c1e0ca"
+    magenta: "#e0c5e8"
+    red: "#edbdc1"
+    white: "#ffffff"
+    yellow: "#ede0bd"
+  normal:
+    black: "#343044"
+    blue: "#9db4e6"
+    cyan: "#98d0d4"
+    green: "#9fcfae"
+    magenta: "#cfa6dc"
+    red: "#e39aa0"
+    white: "#c9c2d6"
+    yellow: "#e3cf9a"
