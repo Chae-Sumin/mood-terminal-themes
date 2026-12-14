@@ -1,0 +1,25 @@
+name: Daily · Gray Plum Frost
+accent: "#b5d9f2"
+cursor: "#f3deaa"
+background: "#2b2036"
+foreground: "#e6e1ef"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6f6385"
+    blue: "#a3c9f8"
+    cyan: "#98e6ea"
+    green: "#aee6b9"
+    magenta: "#dcb4f5"
+    red: "#ff9fab"
+    white: "#f6f2fb"
+    yellow: "#f3deaa"
+  normal:
+    black: "#3b2f4a"
+    blue: "#7fb0ec"
+    cyan: "#6fd0d6"
+    green: "#8fcf9e"
+    magenta: "#c796e8"
+    red: "#ec7f8e"
+    white: "#cdc7da"
+    yellow: "#dcc283"
