@@ -1,0 +1,25 @@
+name: Daily · Wet Asphalt Ember
+accent: "#f2a98c"
+cursor: "#ffcfb8"
+background: "#1d2b3a"
+foreground: "#e3e9ef"
+details: darker
+terminal_colors:
+  bright:
+    black: "#58687c"
+    blue: "#9ac7ff"
+    cyan: "#86e0e8"
+    green: "#a6e3b8"
+    magenta: "#ddb8f7"
+    red: "#ff9d97"
+    white: "#f4f8fb"
+    yellow: "#f7d794"
+  normal:
+    black: "#2c3a4b"
+    blue: "#78aef0"
+    cyan: "#62c6cf"
+    green: "#86c79a"
+    magenta: "#c59be6"
+    red: "#ee7f7a"
+    white: "#c9d3dd"
+    yellow: "#e5be74"
