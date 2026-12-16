@@ -1,0 +1,25 @@
+name: Daily · Drizzle Moss
+accent: "#f4b3c2"
+cursor: "#ffd0da"
+background: "#1c2a26"
+foreground: "#e1ece7"
+details: darker
+terminal_colors:
+  bright:
+    black: "#667b74"
+    blue: "#a3c9f5"
+    cyan: "#86e0d8"
+    green: "#aee6a8"
+    magenta: "#dfb8f0"
+    red: "#f5a0a4"
+    white: "#f4faf7"
+    yellow: "#f2da8e"
+  normal:
+    black: "#2c3d38"
+    blue: "#7fb0e6"
+    cyan: "#5cc7c0"
+    green: "#8fcf8f"
+    magenta: "#c699e0"
+    red: "#e57f84"
+    white: "#c8d6d0"
+    yellow: "#dcc06a"
