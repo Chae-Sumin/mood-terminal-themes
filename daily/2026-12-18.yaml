@@ -1,0 +1,25 @@
+name: Daily · Indigo Frostbite
+accent: "#9aeaf0"
+cursor: "#f2d58e"
+background: "#1e2038"
+foreground: "#e3e6f3"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5b6088"
+    blue: "#a7bcff"
+    cyan: "#9aeaf0"
+    green: "#a6e6bd"
+    magenta: "#d3b9f5"
+    red: "#f5a0ac"
+    white: "#f6f7fd"
+    yellow: "#f2d58e"
+  normal:
+    black: "#2c2f4d"
+    blue: "#7f9cf0"
+    cyan: "#5cc7d6"
+    green: "#7fcf9e"
+    magenta: "#b896e6"
+    red: "#e47a8a"
+    white: "#c9cde0"
+    yellow: "#d9b86a"
