@@ -1,0 +1,25 @@
+name: Daily · Frozen Petrol Lilac
+accent: "#d7c6f2"
+cursor: "#f5dc9c"
+background: "#102c34"
+foreground: "#dbe6e8"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5b7a85"
+    blue: "#a6cbf5"
+    cyan: "#94e0eb"
+    green: "#a2e3c0"
+    magenta: "#dcc4f7"
+    red: "#ffa3ad"
+    white: "#f2f7f8"
+    yellow: "#f5dc9c"
+  normal:
+    black: "#26414a"
+    blue: "#7fb0e6"
+    cyan: "#6cc6d4"
+    green: "#7cc9a0"
+    magenta: "#c3a2e8"
+    red: "#e8808c"
+    white: "#c9d6da"
+    yellow: "#e0c27a"
