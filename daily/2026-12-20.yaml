@@ -1,0 +1,25 @@
+name: Daily · Garnet Frostline
+accent: "#bfe3f0"
+cursor: "#f5d79c"
+background: "#2a1a24"
+foreground: "#e9e2e6"
+details: darker
+terminal_colors:
+  bright:
+    black: "#7d6674"
+    blue: "#a3c6f5"
+    cyan: "#96e0e8"
+    green: "#b0e3bd"
+    magenta: "#e2b6f0"
+    red: "#ff9ea6"
+    white: "#f8f2f5"
+    yellow: "#f5d79c"
+  normal:
+    black: "#3d2b37"
+    blue: "#7fa8e0"
+    cyan: "#6cc4cf"
+    green: "#8fc9a0"
+    magenta: "#c897d8"
+    red: "#e8808a"
+    white: "#cfc4cb"
+    yellow: "#e0bc7a"
