@@ -1,0 +1,25 @@
+name: Daily · Winter Sun Amber
+accent: "#ffc857"
+cursor: "#ffe08a"
+background: "#2b2118"
+foreground: "#f4e9d4"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6b5d4c"
+    blue: "#8fc4f0"
+    cyan: "#8fe3dc"
+    green: "#bfdc8a"
+    magenta: "#e0a8d0"
+    red: "#ff9a80"
+    white: "#fff6e4"
+    yellow: "#ffd76a"
+  normal:
+    black: "#3d3125"
+    blue: "#74aee0"
+    cyan: "#62c9c0"
+    green: "#a3c76a"
+    magenta: "#c98cb8"
+    red: "#ee7d63"
+    white: "#d9ccb4"
+    yellow: "#f0b840"
