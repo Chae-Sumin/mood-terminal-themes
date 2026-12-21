@@ -1,0 +1,25 @@
+name: Daily · Overcast Slate Lemon
+accent: "#e8d28a"
+cursor: "#f0e0a0"
+background: "#2e3238"
+foreground: "#e4e7ea"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6a717b"
+    blue: "#9fc4ec"
+    cyan: "#8fdbdf"
+    green: "#b6dba5"
+    magenta: "#d3b8e4"
+    red: "#f4a59d"
+    white: "#f3f5f7"
+    yellow: "#f0d98f"
+  normal:
+    black: "#1f2227"
+    blue: "#7fa8d6"
+    cyan: "#6fc0c4"
+    green: "#9bc48a"
+    magenta: "#bb9bd0"
+    red: "#e5877f"
+    white: "#c4c9ce"
+    yellow: "#d9bf72"
