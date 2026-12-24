@@ -1,0 +1,25 @@
+name: Daily · Crisp Sun Cobalt
+accent: "#ffd166"
+cursor: "#ffe29a"
+background: "#0f2038"
+foreground: "#f1ead8"
+details: darker
+terminal_colors:
+  bright:
+    black: "#5d7391"
+    blue: "#9bc4ff"
+    cyan: "#8fe8ec"
+    green: "#b2e8a8"
+    magenta: "#dcbcff"
+    red: "#ff9d90"
+    white: "#f6f9fc"
+    yellow: "#ffe08a"
+  normal:
+    black: "#22364f"
+    blue: "#6fa8f0"
+    cyan: "#58cfd6"
+    green: "#8fcf8a"
+    magenta: "#c39af0"
+    red: "#ee7f72"
+    white: "#c9d3de"
+    yellow: "#f3c75c"
