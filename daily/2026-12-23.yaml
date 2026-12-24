@@ -1,0 +1,25 @@
+name: Daily · Olive Sunbreak
+accent: "#ffb98a"
+cursor: "#ffd9a8"
+background: "#23251a"
+foreground: "#ece8d6"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6b6e61"
+    blue: "#b3cef0"
+    cyan: "#ace0db"
+    green: "#c6e0ac"
+    magenta: "#e4c1e0"
+    red: "#f5aca2"
+    white: "#ffffff"
+    yellow: "#f7e2a9"
+  normal:
+    black: "#3a3d2c"
+    blue: "#8ab4e8"
+    cyan: "#80d0c8"
+    green: "#a8d080"
+    magenta: "#d6a0d0"
+    red: "#f08070"
+    white: "#d4d2c0"
+    yellow: "#f2d27a"
