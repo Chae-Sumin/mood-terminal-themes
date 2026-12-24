@@ -1,0 +1,25 @@
+name: Daily · Pewter Mauve Frost
+accent: "#a8e0d0"
+cursor: "#c4efe2"
+background: "#2a2832"
+foreground: "#e6e4ec"
+details: darker
+terminal_colors:
+  bright:
+    black: "#7c7a8a"
+    blue: "#9db8ee"
+    cyan: "#8fe0e0"
+    green: "#b5e08f"
+    magenta: "#d9a8e8"
+    red: "#f09aa0"
+    white: "#f6f5fa"
+    yellow: "#ecd88a"
+  normal:
+    black: "#3a3844"
+    blue: "#86a4e0"
+    cyan: "#6fcdcb"
+    green: "#9ccc78"
+    magenta: "#c493d6"
+    red: "#e0848c"
+    white: "#cfccd8"
+    yellow: "#d9c274"
