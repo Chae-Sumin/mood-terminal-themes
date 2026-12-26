@@ -1,0 +1,25 @@
+name: Daily · Frostbound Lilac
+accent: "#4a5fd0"
+cursor: "#6a4fd8"
+background: "#f2eff9"
+foreground: "#262042"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#6a6482"
+    blue: "#4a62c8"
+    cyan: "#1a7a90"
+    green: "#3f8068"
+    magenta: "#9a4fb8"
+    red: "#c4405a"
+    white: "#5c5672"
+    yellow: "#9a6a12"
+  normal:
+    black: "#3a3452"
+    blue: "#3a52b8"
+    cyan: "#0e6a80"
+    green: "#2f6f55"
+    magenta: "#8a3fa8"
+    red: "#b3304a"
+    white: "#6a647e"
+    yellow: "#8a5a0a"
