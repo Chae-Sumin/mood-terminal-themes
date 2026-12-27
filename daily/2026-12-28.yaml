@@ -1,0 +1,25 @@
+name: Daily · Pine Frost Glint
+accent: "#f6dc85"
+cursor: "#fbe28e"
+background: "#10272b"
+foreground: "#dcecec"
+details: darker
+terminal_colors:
+  bright:
+    black: "#58737a"
+    blue: "#9ccbf5"
+    cyan: "#8aeaee"
+    green: "#a5e8bb"
+    magenta: "#dcb8f0"
+    red: "#ff9f98"
+    white: "#f2fbfb"
+    yellow: "#fbe28e"
+  normal:
+    black: "#22393e"
+    blue: "#6fb0e6"
+    cyan: "#5cc9cf"
+    green: "#7fcf9a"
+    magenta: "#c397e0"
+    red: "#ee7c76"
+    white: "#c7d8d9"
+    yellow: "#e8c566"
