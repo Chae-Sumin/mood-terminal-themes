@@ -1,0 +1,25 @@
+name: Daily · Clear Frost Sunrise
+accent: "#c2470a"
+cursor: "#c2470a"
+background: "#e9f4f7"
+foreground: "#16303b"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#5b6f78"
+    blue: "#2f78c4"
+    cyan: "#1a8794"
+    green: "#3a8a47"
+    magenta: "#a354bb"
+    red: "#c8452d"
+    white: "#ffffff"
+    yellow: "#a56a00"
+  normal:
+    black: "#2b3a42"
+    blue: "#1f5fa8"
+    cyan: "#12717c"
+    green: "#2d7a3a"
+    magenta: "#8a3fa0"
+    red: "#b3341f"
+    white: "#f4fafc"
+    yellow: "#8a5a00"
