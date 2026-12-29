@@ -1,0 +1,25 @@
+name: Daily · Winter Sun Garnet
+accent: "#ffc27a"
+cursor: "#ffe0b0"
+background: "#27161f"
+foreground: "#f3e6d8"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6e5463"
+    blue: "#a2c4ff"
+    cyan: "#9ae6e4"
+    green: "#b8e5a0"
+    magenta: "#e6b4ee"
+    red: "#ff9d97"
+    white: "#fff6ec"
+    yellow: "#ffd98a"
+  normal:
+    black: "#3a2530"
+    blue: "#7fa8ec"
+    cyan: "#6fcfd0"
+    green: "#9ccf86"
+    magenta: "#cf94d8"
+    red: "#ee7a78"
+    white: "#d9c8bc"
+    yellow: "#f0b85a"
