@@ -1,0 +1,25 @@
+name: Daily · Snowdrift Teal
+accent: "#1f6f8a"
+cursor: "#1f6f8a"
+background: "#eef1ec"
+foreground: "#232b33"
+details: lighter
+terminal_colors:
+  bright:
+    black: "#6a737b"
+    blue: "#4a79b8"
+    cyan: "#238a93"
+    green: "#4f8f3c"
+    magenta: "#a566b6"
+    red: "#cc5a48"
+    white: "#ffffff"
+    yellow: "#a37300"
+  normal:
+    black: "#3a424a"
+    blue: "#2f5f9e"
+    cyan: "#12717a"
+    green: "#3d7a2e"
+    magenta: "#8a4a9c"
+    red: "#b8402f"
+    white: "#f8faf7"
+    yellow: "#8a6100"
