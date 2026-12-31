@@ -1,0 +1,25 @@
+name: Daily · Frost Ember Dawn
+accent: "#8fe6ff"
+cursor: "#bff3ff"
+background: "#1f1a1c"
+foreground: "#e9f1f5"
+details: darker
+terminal_colors:
+  bright:
+    black: "#6a5f66"
+    blue: "#a0c6ff"
+    cyan: "#8eeaf5"
+    green: "#aee8b8"
+    magenta: "#e2bdf7"
+    red: "#ff9d94"
+    white: "#f7f5f8"
+    yellow: "#ffd98a"
+  normal:
+    black: "#352d31"
+    blue: "#79a8ee"
+    cyan: "#62cbd9"
+    green: "#8ccf9a"
+    magenta: "#c99be6"
+    red: "#ee7a72"
+    white: "#d4d0d4"
+    yellow: "#e8bb62"
